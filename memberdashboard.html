@@ -1,0 +1,4000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eke Abiansi - Member Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ffff',
+                        secondary: '#ff00ff',
+                        accent: '#ffff00',
+                        dark: '#020617',
+                        'dark-light': '#0f172a',
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'slide-in': 'slideIn 0.6s ease-out',
+                        'fade-in': 'fadeIn 1s ease-in',
+                        'scale-up': 'scaleUp 0.5s ease-out',
+                        'shake': 'shake 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 20px rgba(0, 255, 255, 0.2)',
+                                borderColor: 'rgba(0, 255, 255, 0.3)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 40px rgba(0, 255, 255, 0.6)',
+                                borderColor: 'rgba(0, 255, 255, 0.8)'
+                            }
+                        },
+                        slideIn: {
+                            '0%': { 
+                                transform: 'translateX(-100%)',
+                                opacity: '0'
+                            },
+                            '100%': { 
+                                transform: 'translateX(0)',
+                                opacity: '1'
+                            }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        scaleUp: {
+                            '0%': { 
+                                transform: 'scale(0.9)',
+                                opacity: '0'
+                            },
+                            '100%': { 
+                                transform: 'scale(1)',
+                                opacity: '1'
+                            }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-5px)' },
+                            '20%, 40%, 60%, 80%': { transform: 'translateX(5px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Video.js for video player -->
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    
+    <!-- Custom CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #020617;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 255, 0, 0.05) 0%, transparent 50%);
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 255, 255, 0.2);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            position: fixed;
+            height: 100vh;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            z-index: 50;
+            transition: transform 0.3s ease;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: cyan;
+            border-radius: 2px;
+        }
+        
+        /* Content */
+        .content {
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+        
+        /* Navigation Links */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link i {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: cyan;
+            transform: translateX(5px);
+        }
+        
+        .nav-link:hover i {
+            color: cyan;
+        }
+        
+        .nav-link.active {
+            background: rgba(0, 255, 255, 0.15);
+            color: cyan;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .nav-link.active i {
+            color: cyan;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 100;
+            display: none;
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block !important;
+            }
+        }
+        
+        /* Role Badges */
+        .role-badge {
+            padding: 0.2rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .role-badge.admin {
+            background: rgba(255, 0, 255, 0.2);
+            color: magenta;
+            border: 1px solid magenta;
+        }
+        
+        .role-badge.member {
+            background: rgba(0, 255, 255, 0.2);
+            color: cyan;
+            border: 1px solid cyan;
+        }
+        
+        .role-badge.banned {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+        
+        /* Banned Page */
+        .banned-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .banned-icon {
+            font-size: 6rem;
+            color: #ff4444;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+        
+        /* Notification Bell */
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4444;
+            color: white;
+            font-size: 0.6rem;
+            padding: 0.1rem 0.3rem;
+            border-radius: 9999px;
+            min-width: 16px;
+            text-align: center;
+        }
+        
+        /* Message Styles */
+        .message-bubble {
+            max-width: 70%;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            position: relative;
+            animation: messageSlide 0.3s ease;
+        }
+        
+        .message-bubble.sent {
+            background: rgba(0, 255, 255, 0.15);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            margin-left: auto;
+            border-bottom-right-radius: 0.2rem;
+        }
+        
+        .message-bubble.received {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-right: auto;
+            border-bottom-left-radius: 0.2rem;
+        }
+        
+        .message-reactions {
+            display: flex;
+            gap: 0.2rem;
+            margin-top: 0.3rem;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .message-reaction {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 9999px;
+            padding: 0.1rem 0.3rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.7rem;
+        }
+        
+        .message-reaction:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .message-reaction.selected {
+            background: rgba(0, 255, 255, 0.3);
+            border: 1px solid cyan;
+        }
+        
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Message Status Icons */
+        .message-status {
+            font-size: 0.8rem;
+            margin-left: 0.3rem;
+        }
+        
+        .status-sent {
+            color: #9e9e9e;
+        }
+        
+        .status-delivered {
+            color: #9e9e9e;
+        }
+        
+        .status-read {
+            color: cyan;
+        }
+        
+        /* Chat Container */
+        .chat-container {
+            height: 500px;
+            overflow-y: auto;
+            padding: 1rem;
+            scroll-behavior: smooth;
+        }
+        
+        .chat-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .chat-container::-webkit-scrollbar-thumb {
+            background: cyan;
+            border-radius: 2px;
+        }
+        
+        /* Chat Header */
+        .chat-header {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-header:hover {
+            background: rgba(0, 255, 255, 0.05);
+        }
+        
+        /* Chat List Item */
+        .chat-list-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .chat-list-item:hover {
+            background: rgba(0, 255, 255, 0.05);
+            border-color: rgba(0, 255, 255, 0.2);
+        }
+        
+        .chat-list-item.active {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: cyan;
+        }
+        
+        .chat-list-item .avatar {
+            position: relative;
+        }
+        
+        .chat-list-item .status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+        }
+        
+        .chat-list-item .status.online {
+            background: #4caf50;
+        }
+        
+        .chat-list-item .status.offline {
+            background: #9e9e9e;
+        }
+        
+        /* Request Badge */
+        .request-badge {
+            background: rgba(255, 255, 0, 0.2);
+            color: yellow;
+            border: 1px solid yellow;
+            font-size: 0.6rem;
+            padding: 0.1rem 0.3rem;
+            border-radius: 9999px;
+            margin-left: 0.5rem;
+        }
+        
+        /* Request Status */
+        .request-status {
+            font-size: 0.7rem;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+        
+        .request-status.accepted {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+        
+        .request-status.declined {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4444;
+            border: 1px solid #ff4444;
+        }
+        
+        /* Read Receipt Toggle */
+        .read-receipt-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Expandable Sections */
+        .expandable-header {
+            cursor: pointer;
+            padding: 1rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .expandable-header:hover {
+            background: rgba(0, 255, 255, 0.05);
+        }
+        
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .expandable-content.expanded {
+            max-height: 1000px;
+        }
+        
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        
+        /* Delete Button */
+        .delete-btn {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .delete-btn,
+        .meeting-gallery-item:hover .delete-btn {
+            opacity: 1;
+        }
+        
+        /* News Card */
+        .news-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            transition: all 0.5s ease;
+        }
+        
+        .news-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .news-card img {
+            transition: all 0.5s ease;
+        }
+        
+        .news-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .news-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.9), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .news-card:hover .news-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.05) 25%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                rgba(255, 255, 255, 0.05) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: rgba(0, 255, 255, 0.1);
+            color: cyan;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: cyan;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn-outline:hover {
+            border-color: cyan;
+            background: rgba(0, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        .btn-accept {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff00;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-accept:hover {
+            background: rgba(0, 255, 0, 0.15);
+            border-color: #00ff00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.2);
+        }
+        
+        .btn-decline {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff4444;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .btn-decline:hover {
+            background: rgba(255, 0, 0, 0.15);
+            border-color: #ff4444;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+        }
+        
+        .btn-danger {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff4444;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .btn-danger:hover {
+            background: rgba(255, 0, 0, 0.15);
+            border-color: #ff4444;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+        }
+        
+        /* Toggle Switch */
+        .toggle {
+            appearance: none;
+            width: 50px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .toggle:checked {
+            background: cyan;
+        }
+        
+        .toggle::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 1px;
+            left: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle:checked::before {
+            left: 28px;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: cyan;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00cccc;
+        }
+        
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-container {
+            text-align: center;
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid transparent;
+            border-top: 4px solid cyan;
+            border-right: 4px solid magenta;
+            border-bottom: 4px solid yellow;
+            border-left: 4px solid cyan;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .loader-text {
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, cyan, magenta, yellow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .toast {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid cyan;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            transform: translateX(400px);
+            animation: slideInToast 0.3s ease forwards;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .toast.error {
+            border-left-color: #ff4444;
+        }
+        
+        .toast.success {
+            border-left-color: #00C851;
+        }
+        
+        .toast.warning {
+            border-left-color: #ffbb33;
+        }
+        
+        @keyframes slideInToast {
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: scaleUp 0.3s ease;
+        }
+        
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, cyan, magenta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+        
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Quick Action Menu */
+        .quick-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 6rem;
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 1rem;
+            display: none;
+            z-index: 99;
+        }
+        
+        .quick-actions.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .quick-action-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.8rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quick-action-item:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: cyan;
+        }
+        
+        /* User Profile Modal */
+        .user-profile-header {
+            position: relative;
+            padding-top: 2rem;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            color: cyan;
+            transform: translateX(-5px);
+        }
+        
+        /* Meeting Gallery */
+        .meeting-gallery-item {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .meeting-gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Video Player */
+        .video-js {
+            width: 100%;
+            height: 200px;
+            border-radius: 0.5rem;
+        }
+        
+        /* Infinite Scroll Loading */
+        .infinite-scroll-trigger {
+            height: 20px;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        
+        /* Hide/Show */
+        .hidden {
+            display: none !important;
+        }
+        
+        .calendar-view {
+            display: block;
+        }
+        
+        .list-view {
+            display: grid;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-gradient"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+    
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-container">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Eke Abiansi</div>
+            <p class="text-gray-400 mt-4 text-sm">Loading your community...</p>
+        </div>
+    </div>
+    
+    <!-- Banned Page (Hidden by default) -->
+    <div id="bannedPage" class="banned-page">
+        <i class='bx bxs-error-circle banned-icon'></i>
+        <h1 class="text-3xl font-bold text-gray-800 mt-4">Account Banned</h1>
+        <p class="text-gray-600 mt-2">Your account has been banned from the community</p>
+        <p class="text-gray-500 text-sm mt-4">If you believe this is a mistake, please contact support</p>
+        <button onclick="logout()" class="mt-8 px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+            Logout
+        </button>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle fixed top-4 left-4 z-50 glass p-3 rounded-lg" id="menuToggle">
+        <i class='bx bx-menu text-2xl'></i>
+    </button>
+    
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <img src="Logo_3.jpg" 
+                 alt="Logo" 
+                 class="w-16 h-16 mx-auto mb-3 rounded-full border-2 border-cyan/30 animate-float">
+            <h2 class="text-xl font-semibold gradient-text">Eke Abiansi</h2>
+            <p class="text-xs text-gray-400">Community Dashboard</p>
+        </div>
+        
+        <!-- User Profile -->
+        <div id="userProfile" class="glass p-4 rounded-xl mb-6 flex items-center gap-3 cursor-pointer" onclick="showSection('profile')">
+            <div class="skeleton w-10 h-10 rounded-full" id="profilePicSkeleton"></div>
+            <div class="flex-1">
+                <div class="skeleton h-4 w-24 mb-2" id="nameSkeleton"></div>
+                <div class="skeleton h-3 w-32" id="emailSkeleton"></div>
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 gap-2 mb-6">
+            <div class="glass-card p-3 text-center">
+                <i class='bx bx-group text-cyan text-xl'></i>
+                <p class="text-xs text-gray-400">Members</p>
+                <p class="font-semibold" id="memberCount">0</p>
+            </div>
+            <div class="glass-card p-3 text-center">
+                <i class='bx bx-calendar-event text-cyan text-xl'></i>
+                <p class="text-xs text-gray-400">Events</p>
+                <p class="font-semibold" id="eventCount">0</p>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="space-y-2">
+            <a href="#" onclick="showSection('entertainment')" class="nav-link active" id="nav-entertainment">
+                <i class='bx bx-news'></i>
+                <span>Entertainment Feed</span>
+                <span class="ml-auto text-xs bg-cyan/20 px-2 py-1 rounded-full" id="newsCount">0</span>
+            </a>
+            
+            <a href="#" onclick="showSection('messages')" class="nav-link" id="nav-messages">
+                <i class='bx bx-message'></i>
+                <span>Messages</span>
+                <span class="ml-auto text-xs bg-red-500/20 px-2 py-1 rounded-full" id="messageCount">0</span>
+            </a>
+            
+            <a href="#" onclick="showSection('announcements')" class="nav-link" id="nav-announcements">
+                <i class='bx bx-megaphone'></i>
+                <span>Announcements</span>
+                <span class="ml-auto text-xs bg-yellow-500/20 px-2 py-1 rounded-full" id="announcementCount">0</span>
+            </a>
+            
+            <a href="#" onclick="showSection('meetings')" class="nav-link" id="nav-meetings">
+                <i class='bx bx-calendar'></i>
+                <span>Meetings & Events</span>
+                <span class="ml-auto text-xs bg-purple-500/20 px-2 py-1 rounded-full" id="meetingCount">0</span>
+            </a>
+            
+            <a href="#" onclick="showSection('gallery')" class="nav-link" id="nav-gallery">
+                <i class='bx bx-image'></i>
+                <span>Community Gallery</span>
+            </a>
+            
+            <a href="#" onclick="showSection('meetingGallery')" class="nav-link" id="nav-meetingGallery">
+                <i class='bx bx-video'></i>
+                <span>Meeting Gallery</span>
+            </a>
+            
+            <a href="#" onclick="showSection('directory')" class="nav-link" id="nav-directory">
+                <i class='bx bx-group'></i>
+                <span>Member Directory</span>
+            </a>
+            
+            <a href="#" onclick="showSection('resources')" class="nav-link" id="nav-resources">
+                <i class='bx bx-folder'></i>
+                <span>Resources</span>
+            </a>
+            
+            <hr class="border-gray-800 my-4">
+            
+            <a href="#" onclick="showSection('profile')" class="nav-link" id="nav-profile">
+                <i class='bx bx-user'></i>
+                <span>My Profile</span>
+            </a>
+            
+            <a href="#" onclick="showSection('settings')" class="nav-link" id="nav-settings">
+                <i class='bx bx-cog'></i>
+                <span>Settings</span>
+            </a>
+            
+            <button id="logoutBtn" class="nav-link w-full text-left text-red-400 hover:bg-red-500/10">
+                <i class='bx bx-log-out'></i>
+                <span>Logout</span>
+            </button>
+        </nav>
+        
+        <!-- Community Guidelines -->
+        <div class="mt-8 text-xs text-gray-500 text-center">
+            <p>Community Guidelines</p>
+            <p class="mt-2">Be respectful • Stay engaged • Grow together</p>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="content" id="mainContent">
+        <!-- Welcome Banner with Notification Bell -->
+        <div class="glass p-6 mb-8 relative overflow-hidden" data-aos="fade-up">
+            <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-magenta-500/10"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">
+                        Welcome back, <span class="gradient-text" id="welcomeName">Member</span>
+                    </h1>
+                    <p class="text-gray-400" id="welcomeMessage">Stay updated with your community</p>
+                </div>
+                <div class="flex gap-3 mt-4 md:mt-0">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-cyan" id="memberSince">2026</p>
+                        <p class="text-xs text-gray-400">Member Since</p>
+                    </div>
+                    <div class="text-center px-4 border-l border-gray-700">
+                        <div class="notification-bell" onclick="showSection('notifications')">
+                            <i class='bx bx-bell text-3xl text-cyan'></i>
+                            <span class="notification-badge" id="notificationCount">0</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">Notifications</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NOTIFICATIONS SECTION -->
+        <section id="notificationsSection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-bell text-cyan'></i>
+                Notifications
+            </h1>
+            
+            <div id="notificationsFeed" class="space-y-4">
+                <!-- Notifications will be loaded here -->
+            </div>
+        </section>
+        
+        <!-- MESSAGES SECTION -->
+        <section id="messagesSection" class="section hidden">
+            <div id="messagesMainView" class="flex h-[600px] gap-4">
+                <!-- Chats List -->
+                <div class="w-1/3 glass p-4 overflow-y-auto">
+                    <h2 class="font-semibold mb-4 flex items-center gap-2">
+                        <i class='bx bx-message-dots text-cyan'></i>
+                        Chats
+                    </h2>
+                    <div id="chatsList" class="space-y-2">
+                        <!-- Chats will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Chat Area -->
+                <div class="flex-1 glass flex flex-col">
+                    <!-- Chat Header (Clickable) -->
+                    <div id="chatHeader" class="chat-header p-4 border-b border-gray-800 flex items-center gap-3" onclick="showUserProfile()">
+                        <img id="chatAvatar" src="" class="w-10 h-10 rounded-full hidden">
+                        <div>
+                            <h3 id="chatName" class="font-semibold">Select a chat</h3>
+                            <p id="chatStatus" class="text-xs text-gray-400">Start messaging</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Container -->
+                    <div id="messagesContainer" class="chat-container flex-1 p-4">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                    
+                    <!-- Message Input -->
+                    <div class="p-4 border-t border-gray-800">
+                        <div class="flex gap-2">
+                            <input type="text" id="messageInput" placeholder="Type a message..." 
+                                   class="flex-1 bg-transparent border border-gray-700 rounded-lg px-4 py-2 focus:border-cyan outline-none"
+                                   disabled>
+                            <button id="sendMessageBtn" class="px-4 py-2 glass rounded-lg hover:border-cyan transition" disabled>
+                                <i class='bx bx-send text-cyan'></i>
+                            </button>
+                            <button id="attachFileBtn" class="px-4 py-2 glass rounded-lg hover:border-cyan transition" disabled>
+                                <i class='bx bx-paperclip text-cyan'></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Profile View (Hidden by default) -->
+            <div id="userProfileView" class="hidden">
+                <div class="glass p-6">
+                    <div class="user-profile-header mb-6">
+                        <i class='bx bx-arrow-back back-button' onclick="showChatView()"></i>
+                        <h2 class="text-xl font-semibold text-center">User Profile</h2>
+                    </div>
+                    
+                    <div class="flex flex-col items-center mb-6">
+                        <img id="profileViewAvatar" src="" class="w-24 h-24 rounded-full border-2 border-cyan/30 mb-3">
+                        <h3 id="profileViewName" class="text-lg font-semibold"></h3>
+                        <p id="profileViewStatus" class="text-sm text-gray-400"></p>
+                        <div id="profileViewRole" class="mt-2"></div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="glass-card p-4">
+                            <p class="text-sm text-gray-400">Email</p>
+                            <p id="profileViewEmail" class="font-medium">Not shared</p>
+                        </div>
+                        
+                        <div class="glass-card p-4">
+                            <p class="text-sm text-gray-400">Phone</p>
+                            <p id="profileViewPhone" class="font-medium">Not shared</p>
+                        </div>
+                        
+                        <div class="glass-card p-4">
+                            <p class="text-sm text-gray-400">Last Seen</p>
+                            <p id="profileViewLastSeen" class="font-medium">Hidden</p>
+                        </div>
+                        
+                        <button id="blockUserBtn" class="btn-danger w-full" onclick="toggleBlockUser()">
+                            Block User
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- File Attachment Modal -->
+            <div class="modal-overlay" id="fileAttachmentModal">
+                <div class="modal-content">
+                    <h2 class="text-xl font-semibold mb-4">Attach File</h2>
+                    <div class="mb-4">
+                        <label class="block text-sm text-gray-400 mb-2">Select File</label>
+                        <input type="file" id="fileUpload" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent">
+                    </div>
+                    <div class="flex gap-2">
+                        <button class="flex-1 btn-primary" onclick="uploadFile()">Upload</button>
+                        <button class="flex-1 btn-outline" onclick="closeModal('fileAttachmentModal')">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ENTERTAINMENT SECTION -->
+        <section id="entertainmentSection" class="section">
+            <!-- Category Filters -->
+            <div class="flex flex-wrap gap-2 mb-6" data-aos="fade-up">
+                <button class="filter-btn active px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="general">All</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="technology">Technology</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="business">Business</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="entertainment">Entertainment</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="health">Health</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="science">Science</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="sports">Sports</button>
+            </div>
+            
+            <!-- Featured News -->
+            <div class="mb-8" data-aos="fade-up">
+                <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                    <i class='bx bx-star text-cyan'></i>
+                    Featured Stories
+                </h2>
+                <div class="swiper featuredSwiper">
+                    <div class="swiper-wrapper" id="featuredNews"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+            
+            <!-- News Grid -->
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                <i class='bx bx-news text-cyan'></i>
+                Latest News
+            </h2>
+            <div id="newsFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            
+            <!-- Load More -->
+            <div class="text-center mt-8">
+                <button class="px-6 py-3 glass rounded-full hover:border-cyan transition" id="loadMoreNews">
+                    Load More Articles
+                </button>
+            </div>
+        </section>
+        
+        <!-- ANNOUNCEMENTS SECTION -->
+        <section id="announcementsSection" class="section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-semibold flex items-center gap-2">
+                    <i class='bx bx-megaphone text-cyan'></i>
+                    Community Announcements
+                </h1>
+                <div class="text-sm text-gray-400">
+                    <i class='bx bx-time'></i>
+                    <span id="lastUpdated"></span>
+                </div>
+            </div>
+            
+            <!-- Announcements Feed -->
+            <div id="announcementFeed" class="space-y-4"></div>
+        </section>
+        
+        <!-- MEETINGS SECTION -->
+        <section id="meetingsSection" class="section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-semibold flex items-center gap-2">
+                    <i class='bx bx-calendar-event text-cyan'></i>
+                    Upcoming Meetings & Events
+                </h1>
+                <div class="flex gap-2">
+                    <button class="px-4 py-2 glass rounded-lg text-sm hover:border-cyan transition" onclick="toggleCalendarView()">
+                        <i class='bx bx-calendar'></i> Calendar
+                    </button>
+                    <button class="px-4 py-2 glass rounded-lg text-sm hover:border-cyan transition" onclick="toggleListView()">
+                        <i class='bx bx-list-ul'></i> List
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Meetings Calendar -->
+            <div class="glass p-6 mb-8 calendar-view" data-aos="fade-up">
+                <div id="meetingsCalendar" class="grid grid-cols-7 gap-2"></div>
+            </div>
+            
+            <!-- Meetings List -->
+            <div id="meetingsFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-view"></div>
+        </section>
+        
+        <!-- MEETING GALLERY SECTION -->
+        <section id="meetingGallerySection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-video text-cyan'></i>
+                Meeting Gallery
+            </h1>
+            
+            <!-- Meeting Gallery Filters -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button class="meeting-gallery-filter active px-4 py-2 glass rounded-full text-sm" data-year="all">All Years</button>
+                <button class="meeting-gallery-filter px-4 py-2 glass rounded-full text-sm" data-year="2026">2026</button>
+                <button class="meeting-gallery-filter px-4 py-2 glass rounded-full text-sm" data-year="2025">2025</button>
+                <button class="meeting-gallery-filter px-4 py-2 glass rounded-full text-sm" data-year="2024">2024</button>
+            </div>
+            
+            <!-- Upload Button -->
+            <div class="flex justify-end mb-6">
+                <button class="px-4 py-2 glass rounded-lg hover:border-cyan transition" id="uploadVideoBtn">
+                    <i class='bx bx-video-plus'></i> Upload Video
+                </button>
+            </div>
+            
+            <!-- Infinite Scroll Container -->
+            <div id="meetingGalleryFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Meeting gallery images/videos will be loaded here with infinite scroll -->
+            </div>
+            <div class="infinite-scroll-trigger" id="meetingGalleryTrigger"></div>
+        </section>
+        
+        <!-- GALLERY SECTION -->
+        <section id="gallerySection" class="section hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-semibold flex items-center gap-2">
+                    <i class='bx bx-image-alt text-cyan'></i>
+                    Community Gallery
+                </h1>
+                <button class="px-4 py-2 glass rounded-lg hover:border-cyan transition" id="uploadImageBtn">
+                    <i class='bx bx-upload'></i> Upload Photo
+                </button>
+            </div>
+            
+            <!-- Gallery Categories -->
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button class="gallery-filter active px-4 py-2 glass rounded-full text-sm" data-category="all">All Photos</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="events">Events</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="meetings">Meetings</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="cultural">Cultural</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="community">Community</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div id="galleryFeed" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+            
+            <!-- Lightbox Modal -->
+            <div class="modal-overlay" id="lightboxModal" onclick="closeModal('lightboxModal')">
+                <div class="modal-content max-w-4xl p-0 overflow-hidden" onclick="event.stopPropagation()">
+                    <img id="lightboxImage" src="" alt="" class="w-full h-auto">
+                    <button class="absolute top-4 right-4 text-white text-2xl" onclick="closeModal('lightboxModal')">×</button>
+                </div>
+            </div>
+            
+            <!-- Video Player Modal -->
+            <div class="modal-overlay" id="videoModal" onclick="closeModal('videoModal')">
+                <div class="modal-content max-w-4xl p-0 overflow-hidden" onclick="event.stopPropagation()">
+                    <video id="videoPlayer" class="video-js vjs-default-skin w-full" controls preload="auto"></video>
+                    <button class="absolute top-4 right-4 text-white text-2xl" onclick="closeModal('videoModal')">×</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- MEMBER DIRECTORY SECTION -->
+        <section id="directorySection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-group text-cyan'></i>
+                Member Directory
+            </h1>
+            
+            <!-- Search & Filter -->
+            <div class="glass p-6 mb-8" data-aos="fade-up">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1 relative">
+                        <i class='bx bx-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400'></i>
+                        <input type="text" placeholder="Search members..." 
+                               class="w-full pl-12 pr-4 py-3 bg-transparent border border-gray-700 rounded-xl focus:border-cyan outline-none"
+                               id="memberSearch">
+                    </div>
+                    <select class="px-4 py-3 bg-transparent border border-gray-700 rounded-xl focus:border-cyan outline-none" id="memberFilter">
+                        <option value="all">All Members</option>
+                        <option value="recent">Recently Joined</option>
+                        <option value="active">Most Active</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Members Grid -->
+            <div id="membersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+        
+        <!-- RESOURCES SECTION -->
+        <section id="resourcesSection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-folder text-cyan'></i>
+                Community Resources
+            </h1>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cultural Resources with Expandable Content -->
+                <div class="glass-card p-6" data-aos="fade-up">
+                    <i class='bx bx-book text-3xl text-cyan mb-3'></i>
+                    <h3 class="font-semibold mb-2">Eke Cultural History</h3>
+                    <p class="text-sm text-gray-400 mb-4">Learn about the rich traditions and history of Eke</p>
+                    <a href="#" onclick="showSection('culturalHistory')" class="text-cyan text-sm">Explore →</a>
+                </div>
+                
+                <!-- FAQ & Guides -->
+                <div class="glass-card p-6" data-aos="fade-up" data-aos-delay="100">
+                    <i class='bx bx-help-circle text-3xl text-cyan mb-3'></i>
+                    <h3 class="font-semibold mb-2">FAQ & Guides</h3>
+                    <p class="text-sm text-gray-400 mb-4">Common questions and how-to guides for using the platform</p>
+                    <a href="#" onclick="showSection('faqGuides')" class="text-cyan text-sm">Read More →</a>
+                </div>
+                
+                <!-- Upcoming Events -->
+                <div class="glass-card p-6" data-aos="fade-up" data-aos-delay="200">
+                    <i class='bx bx-calendar text-3xl text-cyan mb-3'></i>
+                    <h3 class="font-semibold mb-2">Upcoming Events</h3>
+                    <p class="text-sm text-gray-400 mb-4">View all upcoming community events</p>
+                    <a href="#" onclick="showSection('upcomingEvents')" class="text-cyan text-sm">View Events →</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CULTURAL HISTORY SECTION -->
+        <section id="culturalHistorySection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-book text-cyan'></i>
+                Eke Cultural History
+            </h1>
+            
+            <div class="glass p-8 space-y-6">
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h2 class="text-xl font-semibold">Eke is one of the most prominent of the twenty-five communities</h2>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-300 leading-relaxed">
+                            <p class="mb-4">Eke is one of the most prominent of the twenty-five communities in Udi Local government area of Enugu state. Eke lies about 16 Miles west of Enugu and only 3 miles from the strategic 9th mile corner which links the town and indeed Enugu to Onitsha, Nsukka, Obollo Afor and parts of Northern Nigeria. Eke is bordered on the east by Ngwo, on the west by Oghe, north by Ebe, south by Nsude and Southwest by Imezi Owa.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h2 class="text-xl font-semibold">The modern day Eke community originated from one of the three children</h2>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-300 leading-relaxed">
+                            <p class="mb-4">The modern day Eke community originated from one of the three children of Oshie Anugwu, who lived in the early to mid 12th century AD. He had 2 sons named Nsude and Eke and a daughter named Neke. Nsude, the first son had ten sons. Neke married out and later gave birth to Udi, Abia and Amokwe. As the descendants of Oshie increased in population (at Nsude) it became imperative for Eke, the younger son to venture out in search of suitable place of abode, which he found in a fertile valley north of Uto hill in Nsude, the site of present-day Eke. On account of this consanguinity (relationship by descent from the same ancestor, and not by marriage or affinity), the indigenes of Nsude, Eke and the descendants of Neke do not intermarry to date. To further deepen the relationship, a mutual defense pact was signed by all three Oshie sibling families and so it is an abominable act even to this day for any of the descendants to draw another's blood.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h2 class="text-xl font-semibold">Eke prospered at his new home and had seven children</h2>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-300 leading-relaxed">
+                            <p class="mb-4">Eke prospered at his new home and had seven children, two of whom were killed in boundary wars between the communities of Eke and Ebe. The five surviving sons were: Amofia Eke, Amankwo Eke, Oma Eke, Enugu Eke and Ogui Eke. Their descendants make up the existing five villages of Eke bearing their names.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ & GUIDES SECTION -->
+        <section id="faqGuidesSection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-help-circle text-cyan'></i>
+                FAQ & Guides
+            </h1>
+            
+            <div class="glass p-8 space-y-4">
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h3 class="font-semibold">How do I send a message to another member?</h3>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-400">
+                            <p>Go to the Messages section, find the member you want to chat with from the conversations list, click on their name to open the chat, and start typing your message. For members you haven't chatted with before, you'll need to send a message request first.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h3 class="font-semibold">How do I upload photos to the gallery?</h3>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-400">
+                            <p>Navigate to the Gallery section, click the "Upload Photo" button, select an image from your device, choose a category, add a caption, and click Upload. Your photo will be uploaded to Cloudinary and appear in the gallery.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h3 class="font-semibold">How do I RSVP for meetings?</h3>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-400">
+                            <p>In the Meetings & Events section, find the meeting you're interested in and click the "RSVP →" button. You'll be added to the attendees list and receive notifications about the event.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="expandable-section">
+                    <div class="expandable-header glass-card flex justify-between items-center" onclick="toggleExpandable(this)">
+                        <h3 class="font-semibold">How do I change my privacy settings?</h3>
+                        <i class='bx bx-chevron-down text-2xl transition-transform duration-300'></i>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="p-4 text-gray-400">
+                            <p>Go to the Settings section, where you can toggle privacy settings for showing your email, phone number, last seen, and read receipts. You can also control whether you appear in the member directory.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- UPCOMING EVENTS SECTION -->
+        <section id="upcomingEventsSection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-calendar text-cyan'></i>
+                Upcoming Events
+            </h1>
+            
+            <div id="upcomingEventsFeed" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Upcoming events will be loaded here -->
+            </div>
+        </section>
+        
+        <!-- PROFILE SECTION -->
+        <section id="profileSection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-user text-cyan'></i>
+                My Profile
+            </h1>
+            
+            <div class="glass p-8">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- Profile Picture -->
+                    <div class="text-center">
+                        <div class="relative inline-block">
+                            <img id="profilePicture" src="" alt="Profile" class="w-32 h-32 rounded-full border-2 border-cyan/30">
+                            <button id="changeProfilePic" class="absolute bottom-0 right-0 bg-cyan rounded-full p-2">
+                                <i class='bx bx-camera text-dark'></i>
+                            </button>
+                        </div>
+                        <p class="text-sm text-gray-400 mt-2">Click camera icon to change</p>
+                    </div>
+                    
+                    <!-- Profile Info -->
+                    <div class="flex-1 space-y-4">
+                        <div>
+                            <label class="text-sm text-gray-400">Full Name (Read Only)</label>
+                            <input type="text" id="profileName" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg" readonly>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-400">Email (Read Only)</label>
+                            <input type="email" id="profileEmail" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg" readonly>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-400">Phone Number</label>
+                            <input type="tel" id="profilePhone" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:border-cyan outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-400">Role</label>
+                            <input type="text" id="profileRole" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg" readonly>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-400">Member Since</label>
+                            <input type="text" id="profileJoinDate" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg" readonly>
+                        </div>
+                        
+                        <button id="updateProfileBtn" class="btn-primary mt-4">
+                            Update Profile
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Change Password Section -->
+                <div class="mt-8 pt-8 border-t border-gray-800">
+                    <h2 class="text-xl font-semibold mb-4">Change Password</h2>
+                    <div class="space-y-4 max-w-md">
+                        <input type="password" id="currentPassword" placeholder="Current Password" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:border-cyan outline-none">
+                        <input type="password" id="newPassword" placeholder="New Password" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:border-cyan outline-none">
+                        <input type="password" id="confirmNewPassword" placeholder="Confirm New Password" class="w-full p-3 bg-transparent border border-gray-700 rounded-lg focus:border-cyan outline-none">
+                        <button id="changePasswordBtn" class="btn-primary">
+                            Change Password
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SETTINGS SECTION -->
+        <section id="settingsSection" class="section hidden">
+            <h1 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                <i class='bx bx-cog text-cyan'></i>
+                Settings
+            </h1>
+            
+            <div class="glass p-6 mb-6" data-aos="fade-up">
+                <h2 class="font-semibold mb-4">Privacy Settings</h2>
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between">
+                        <span class="text-gray-300">Show email to members</span>
+                        <input type="checkbox" class="toggle" id="showEmailToggle">
+                    </label>
+                    <label class="flex items-center justify-between">
+                        <span class="text-gray-300">Show phone number</span>
+                        <input type="checkbox" class="toggle" id="showPhoneToggle">
+                    </label>
+                    <label class="flex items-center justify-between">
+                        <span class="text-gray-300">Show last seen</span>
+                        <input type="checkbox" class="toggle" id="showLastSeenToggle" checked>
+                    </label>
+                    <label class="flex items-center justify-between">
+                        <span class="text-gray-300">Send read receipts</span>
+                        <input type="checkbox" class="toggle" id="readReceiptsToggle" checked>
+                    </label>
+                    <label class="flex items-center justify-between">
+                        <span class="text-gray-300">Allow member directory listing</span>
+                        <input type="checkbox" class="toggle" id="showInDirectoryToggle" checked>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="glass p-6" data-aos="fade-up">
+                <h2 class="font-semibold mb-4">Account Management</h2>
+                <div class="space-y-3">
+                    <button class="w-full text-left px-4 py-2 glass rounded-lg hover:border-cyan transition" onclick="showSection('profile')">
+                        Update Profile
+                    </button>
+                    <button class="w-full text-left px-4 py-2 glass rounded-lg text-red-400 hover:bg-red-500/10">
+                        Deactivate Account
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Floating Action Button -->
+    <div class="fab" id="fab">
+        <i class='bx bx-plus text-2xl'></i>
+    </div>
+    
+    <!-- Quick Actions Menu -->
+    <div class="quick-actions" id="quickActions">
+        <div class="quick-action-item" onclick="quickAction('share')">
+            <i class='bx bx-share-alt'></i>
+            <span>Share Update</span>
+        </div>
+        <div class="quick-action-item" onclick="quickAction('event')">
+            <i class='bx bx-calendar-plus'></i>
+            <span>Create Event</span>
+        </div>
+        <div class="quick-action-item" onclick="quickAction('photo')">
+            <i class='bx bx-image-add'></i>
+            <span>Upload Photo</span>
+        </div>
+        <div class="quick-action-item" onclick="quickAction('message')">
+            <i class='bx bx-message'></i>
+            <span>New Message</span>
+        </div>
+    </div>
+    
+    <!-- Upload Photo Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <h2 class="text-xl font-semibold mb-4">Upload to Gallery</h2>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Select Image</label>
+                <input type="file" id="imageUpload" accept="image/*" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent">
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Category</label>
+                <select id="imageCategory" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent">
+                    <option value="events">Events</option>
+                    <option value="meetings">Meetings</option>
+                    <option value="cultural">Cultural</option>
+                    <option value="community">Community</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Caption</label>
+                <input type="text" id="imageCaption" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent" placeholder="Add a caption...">
+            </div>
+            <div class="flex gap-2">
+                <button class="flex-1 btn-primary" onclick="uploadImage()">Upload</button>
+                <button class="flex-1 btn-outline" onclick="closeModal('uploadModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Upload Video Modal -->
+    <div class="modal-overlay" id="uploadVideoModal">
+        <div class="modal-content">
+            <h2 class="text-xl font-semibold mb-4">Upload Video</h2>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Select Video (Max 100MB)</label>
+                <input type="file" id="videoUpload" accept="video/*" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent">
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Title</label>
+                <input type="text" id="videoTitle" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent" placeholder="Video title...">
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Description</label>
+                <textarea id="videoDescription" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent" placeholder="Video description..."></textarea>
+            </div>
+            <div class="mb-4">
+                <label class="block text-sm text-gray-400 mb-2">Year</label>
+                <select id="videoYear" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent">
+                    <option value="2026">2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+            </div>
+            <div class="flex gap-2">
+                <button class="flex-1 btn-primary" onclick="uploadVideo()">Upload</button>
+                <button class="flex-1 btn-outline" onclick="closeModal('uploadVideoModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- File Attachment Modal for Messages -->
+    <div class="modal-overlay" id="fileAttachmentModal">
+        <div class="modal-content">
+            <h2 class="text-xl font-semibold mb-4">Attach File</h2>
+            <div class="mb-4">
+                <input type="file" id="messageFileUpload" class="w-full p-2 border border-gray-700 rounded-lg bg-transparent">
+            </div>
+            <div class="flex gap-2">
+                <button class="flex-1 btn-primary" onclick="attachFileToMessage()">Attach</button>
+                <button class="flex-1 btn-outline" onclick="closeModal('fileAttachmentModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signOut,
+            updatePassword,
+            EmailAuthProvider,
+            reauthenticateWithCredential
+        } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+        import {
+            getDatabase,
+            ref,
+            get,
+            push,
+            set,
+            update,
+            query,
+            limitToLast,
+            onChildAdded,
+            onValue,
+            remove
+        } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+        
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAi5GJdRUBpqNWtBPMhvNGWiFJBekzgs_Y",
+            authDomain: "eke-abiansi-development.firebaseapp.com",
+            projectId: "eke-abiansi-development",
+            storageBucket: "eke-abiansi-development.firebasestorage.app",
+            messagingSenderId: "393629354965",
+            appId: "1:393629354965:web:dd8fa93cf26b5765604b5c",
+            measurementId: "G-PXL8JB3PLK"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+        
+        // DOM Elements
+        const loader = document.getElementById('loader');
+        const bannedPage = document.getElementById('bannedPage');
+        const mainContent = document.getElementById('mainContent');
+        const sidebar = document.getElementById('sidebar');
+        const toastContainer = document.getElementById('toastContainer');
+        const menuToggle = document.getElementById('menuToggle');
+        const fab = document.getElementById('fab');
+        const quickActions = document.getElementById('quickActions');
+        const uploadModal = document.getElementById('uploadModal');
+        const uploadVideoModal = document.getElementById('uploadVideoModal');
+        const uploadBtn = document.getElementById('uploadImageBtn');
+        const uploadVideoBtn = document.getElementById('uploadVideoBtn');
+        
+        // API Keys
+        const NEWS_API_KEY = 'ec5a142a2ea543f0890740a1f893795a';
+        const CLOUDINARY_CLOUD_NAME = 'dsyr5ejvh';
+        const CLOUDINARY_UPLOAD_PRESET = 'eke-abiansi-uploads';
+        
+        // State
+        let currentUser = null;
+        let currentUserData = null;
+        let selectedChat = null;
+        let chats = [];
+        let notifications = [];
+        let meetingGalleryPage = 1;
+        let loadingMoreMeetings = false;
+        let messageListeners = {};
+        let blockedUsers = [];
+        
+        // Initialize particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = 15 + Math.random() * 20 + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+        
+        // Hide loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+        
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class='bx ${type === 'success' ? 'bx-check-circle' : type === 'error' ? 'bx-x-circle' : 'bx-info-circle'}'></i>
+                <span>${message}</span>
+            `;
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutToast 0.3s ease forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Check authentication and ban status
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = user;
+            
+            try {
+                // Get user data
+                const userSnapshot = await get(ref(db, 'users/' + user.uid));
+                const userData = userSnapshot.val();
+                currentUserData = userData;
+                
+                // Check if user is banned
+                if (userData && userData.role === 'banned') {
+                    showBannedPage();
+                    return;
+                }
+                
+                if (!userData) {
+                    // Create user data if it doesn't exist
+                    const newUserData = {
+                        name: user.displayName || 'Member',
+                        email: user.email,
+                        phone: '',
+                        photoURL: user.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.uid,
+                        role: 'member',
+                        joinDate: Date.now(),
+                        lastLogin: Date.now(),
+                        lastSeen: Date.now(),
+                        online: true,
+                        settings: {
+                            showEmail: false,
+                            showPhone: false,
+                            showLastSeen: true,
+                            readReceipts: true,
+                            showInDirectory: true
+                        },
+                        blockedUsers: []
+                    };
+                    
+                    await set(ref(db, 'users/' + user.uid), newUserData);
+                    currentUserData = newUserData;
+                } else {
+                    // Update online status
+                    await update(ref(db, 'users/' + user.uid), {
+                        online: true,
+                        lastSeen: Date.now()
+                    });
+                    
+                    // Load blocked users
+                    blockedUsers = userData.blockedUsers || [];
+                }
+                
+                // Update UI with user data
+                updateUserUI(user, currentUserData);
+                
+                // Load all sections
+                loadMemberCount();
+                loadEventCount();
+                loadNews();
+                loadAnnouncements();
+                loadMeetings();
+                loadGallery();
+                loadMembers();
+                loadNotifications();
+                loadMeetingGallery();
+                loadChats();
+                
+                // Setup real-time listeners
+                setupRealtimeListeners(user.uid);
+                
+                // Update online status on page unload
+                window.addEventListener('beforeunload', () => {
+                    if (currentUser) {
+                        update(ref(db, 'users/' + currentUser.uid), {
+                            online: false,
+                            lastSeen: Date.now()
+                        });
+                    }
+                });
+                
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                showToast('Error loading dashboard', 'error');
+            }
+        });
+        
+        // Setup real-time listeners
+        function setupRealtimeListeners(uid) {
+            // Listen for new conversations
+            const conversationsRef = ref(db, 'conversations');
+            onChildAdded(conversationsRef, (data) => {
+                const conv = data.val();
+                if (conv.participants && conv.participants[uid]) {
+                    loadChats(); // Refresh chats
+                }
+            });
+            
+            // Listen for new notifications
+            const notificationsRef = ref(db, 'notifications/' + uid);
+            onChildAdded(notificationsRef, (data) => {
+                loadNotifications(); // Refresh notifications
+            });
+        }
+        
+        // Show banned page
+        function showBannedPage() {
+            if (mainContent) mainContent.style.display = 'none';
+            if (sidebar) sidebar.style.display = 'none';
+            if (fab) fab.style.display = 'none';
+            if (bannedPage) bannedPage.style.display = 'flex';
+        }
+        
+        // Update user UI
+        function updateUserUI(user, userData) {
+            const profilePic = userData?.photoURL || user.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + user.uid;
+            const name = userData?.name || user.displayName || 'Member';
+            const email = userData?.email || user.email;
+            
+            const userProfile = document.getElementById('userProfile');
+            if (userProfile) {
+                userProfile.innerHTML = `
+                    <img src="${profilePic}" class="w-10 h-10 rounded-full border border-cyan/30">
+                    <div>
+                        <p class="text-sm font-medium">${name}</p>
+                        <p class="text-xs text-gray-400 truncate">${email}</p>
+                    </div>
+                `;
+            }
+            
+            const welcomeName = document.getElementById('welcomeName');
+            if (welcomeName) {
+                welcomeName.textContent = name.split(' ')[0];
+            }
+            
+            // Hide skeletons
+            const profilePicSkeleton = document.getElementById('profilePicSkeleton');
+            const nameSkeleton = document.getElementById('nameSkeleton');
+            const emailSkeleton = document.getElementById('emailSkeleton');
+            
+            if (profilePicSkeleton) profilePicSkeleton.style.display = 'none';
+            if (nameSkeleton) nameSkeleton.style.display = 'none';
+            if (emailSkeleton) emailSkeleton.style.display = 'none';
+        }
+        
+        // Load member count
+        async function loadMemberCount() {
+            try {
+                const snapshot = await get(ref(db, 'users'));
+                const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+                const memberCount = document.getElementById('memberCount');
+                if (memberCount) memberCount.textContent = count;
+            } catch (error) {
+                console.error('Error loading member count:', error);
+            }
+        }
+        
+        // Load event count
+        async function loadEventCount() {
+            try {
+                const snapshot = await get(ref(db, 'meetings'));
+                const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+                const eventCount = document.getElementById('eventCount');
+                if (eventCount) eventCount.textContent = count;
+            } catch (error) {
+                console.error('Error loading event count:', error);
+            }
+        }
+        
+        // Load notifications
+        async function loadNotifications() {
+            try {
+                if (!currentUser) return;
+                const snapshot = await get(query(ref(db, 'notifications/' + currentUser.uid), limitToLast(20)));
+                
+                if (snapshot.exists()) {
+                    const notifs = [];
+                    snapshot.forEach(child => {
+                        notifs.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    notifications = notifs.reverse();
+                    
+                    // Update notification count
+                    const unreadCount = notifications.filter(n => !n.read).length;
+                    const notificationCount = document.getElementById('notificationCount');
+                    if (notificationCount) notificationCount.textContent = unreadCount;
+                    
+                    // Render notifications
+                    const notificationsFeed = document.getElementById('notificationsFeed');
+                    if (notificationsFeed) {
+                        if (notifications.length === 0) {
+                            notificationsFeed.innerHTML = '<div class="text-center text-gray-400">No notifications yet</div>';
+                        } else {
+                            notificationsFeed.innerHTML = notifications.map(notif => {
+                                if (notif.type === 'messageRequest') {
+                                    // Check if this request has already been handled
+                                    const isHandled = notif.handled || false;
+                                    
+                                    return `
+                                        <div class="glass p-4 ${notif.read ? '' : 'border-l-4 border-cyan'}">
+                                            <div class="flex items-start gap-3">
+                                                <img src="${notif.senderPhoto || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + notif.senderId}" 
+                                                     class="w-10 h-10 rounded-full">
+                                                <div class="flex-1">
+                                                    <p class="text-sm">${notif.content}</p>
+                                                    <p class="text-xs text-gray-400 mt-1">${new Date(notif.timestamp).toLocaleString()}</p>
+                                                    ${!isHandled ? `
+                                                        <div class="flex gap-2 mt-3">
+                                                            <button class="btn-accept text-sm px-3 py-1" onclick="acceptMessageRequest('${notif.referenceId}', '${notif.id}')">
+                                                                Accept
+                                                            </button>
+                                                            <button class="btn-decline text-sm px-3 py-1" onclick="declineMessageRequest('${notif.referenceId}', '${notif.id}')">
+                                                                Decline
+                                                            </button>
+                                                        </div>
+                                                    ` : `
+                                                        <div class="mt-2">
+                                                            <span class="request-status ${notif.status === 'accepted' ? 'accepted' : 'declined'}">
+                                                                Request ${notif.status}
+                                                            </span>
+                                                        </div>
+                                                    `}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                } else {
+                                    return `
+                                        <div class="glass p-4 cursor-pointer hover:border-cyan transition ${notif.read ? '' : 'border-l-4 border-cyan'}" 
+                                             onclick="handleNotificationClick('${notif.type}', '${notif.referenceId}')">
+                                            <div class="flex items-start gap-3">
+                                                <img src="${notif.senderPhoto || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + notif.senderId}" 
+                                                     class="w-10 h-10 rounded-full">
+                                                <div class="flex-1">
+                                                    <p class="text-sm">${notif.content}</p>
+                                                    <p class="text-xs text-gray-400 mt-1">${new Date(notif.timestamp).toLocaleString()}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }
+                            }).join('');
+                        }
+                    }
+                } else {
+                    const notificationCount = document.getElementById('notificationCount');
+                    if (notificationCount) notificationCount.textContent = '0';
+                }
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+            }
+        }
+        
+        // Handle notification click
+        window.handleNotificationClick = function(type, referenceId) {
+            // Mark as read
+            update(ref(db, 'notifications/' + currentUser.uid + '/' + referenceId), {
+                read: true
+            }).then(() => {
+                // Update notification count
+                loadNotifications();
+            });
+            
+            // Navigate based on type
+            switch(type) {
+                case 'message':
+                    showSection('messages');
+                    break;
+                case 'meeting':
+                    showSection('meetings');
+                    break;
+                case 'event':
+                    showSection('upcomingEvents');
+                    break;
+                default:
+                    showSection('entertainment');
+            }
+        };
+        
+        // Accept message request
+        window.acceptMessageRequest = async function(conversationId, notificationId) {
+            try {
+                // Update conversation to remove pending request
+                await update(ref(db, 'conversations/' + conversationId + '/participants/' + currentUser.uid), {
+                    pendingRequest: null
+                });
+                
+                // Mark notification as handled and accepted
+                await update(ref(db, 'notifications/' + currentUser.uid + '/' + notificationId), {
+                    read: true,
+                    handled: true,
+                    status: 'accepted'
+                });
+                
+                showToast('Message request accepted', 'success');
+                loadNotifications();
+                loadChats(); // Refresh chats to show the new conversation
+                
+            } catch (error) {
+                console.error('Error accepting message request:', error);
+                showToast('Error accepting request', 'error');
+            }
+        };
+        
+        // Decline message request
+        window.declineMessageRequest = async function(conversationId, notificationId) {
+            try {
+                // Remove the conversation
+                await remove(ref(db, 'conversations/' + conversationId));
+                
+                // Mark notification as handled and declined
+                await update(ref(db, 'notifications/' + currentUser.uid + '/' + notificationId), {
+                    read: true,
+                    handled: true,
+                    status: 'declined'
+                });
+                
+                showToast('Message request declined', 'info');
+                loadNotifications();
+                loadChats();
+                
+            } catch (error) {
+                console.error('Error declining message request:', error);
+                showToast('Error declining request', 'error');
+            }
+        };
+        
+        // Load chats (conversations)
+        async function loadChats() {
+            try {
+                const snapshot = await get(ref(db, 'conversations'));
+                
+                if (snapshot.exists()) {
+                    chats = [];
+                    snapshot.forEach(child => {
+                        const chat = child.val();
+                        // Check if user is participant
+                        if (chat.participants && chat.participants[currentUser.uid]) {
+                            // Only include if there's no pending request (accepted)
+                            if (!chat.participants[currentUser.uid]?.pendingRequest) {
+                                chats.push({
+                                    id: child.key,
+                                    ...chat
+                                });
+                            }
+                        }
+                    });
+                    
+                    // Sort by last message time
+                    chats.sort((a, b) => (b.lastMessage?.timestamp || 0) - (a.lastMessage?.timestamp || 0));
+                    
+                    // Update chats list
+                    updateChatsList();
+                }
+            } catch (error) {
+                console.error('Error loading chats:', error);
+            }
+        }
+        
+        // Update chats list UI
+        async function updateChatsList() {
+            const chatsList = document.getElementById('chatsList');
+            if (!chatsList) return;
+            
+            if (chats.length === 0) {
+                chatsList.innerHTML = '<div class="text-center text-gray-400">No chats yet</div>';
+                return;
+            }
+            
+            let html = '';
+            for (const chat of chats) {
+                const otherParticipantId = Object.keys(chat.participants).find(id => id !== currentUser.uid);
+                if (!otherParticipantId) continue;
+                
+                const otherUserSnapshot = await get(ref(db, 'users/' + otherParticipantId));
+                const otherUser = otherUserSnapshot.val();
+                if (!otherUser) continue;
+                
+                // Check if blocked
+                if (blockedUsers.includes(otherParticipantId)) continue;
+                
+                // Get last message
+                const lastMessage = chat.lastMessage || {};
+                
+                html += `
+                    <div class="chat-list-item ${selectedChat?.id === chat.id ? 'active' : ''}" 
+                         onclick="selectChat('${chat.id}')">
+                        <div class="avatar relative">
+                            <img src="${otherUser.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + otherParticipantId}" 
+                                 class="w-12 h-12 rounded-full">
+                            <span class="status ${otherUser.online ? 'online' : 'offline'}"></span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold truncate">${otherUser.name || 'Member'}</h4>
+                                <span class="text-xs text-gray-400">${lastMessage.timestamp ? formatMessageTime(lastMessage.timestamp) : ''}</span>
+                            </div>
+                            <div class="flex items-center">
+                                <p class="text-sm text-gray-400 truncate flex-1">${lastMessage.content || 'No messages yet'}</p>
+                            </div>
+                            ${chat.unreadCount ? '<span class="bg-cyan text-xs rounded-full px-2 py-0.5 ml-2">' + chat.unreadCount + '</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            chatsList.innerHTML = html;
+            
+            // Update message count badge
+            const totalUnread = chats.reduce((sum, chat) => sum + (chat.unreadCount || 0), 0);
+            document.getElementById('messageCount').textContent = totalUnread;
+        }
+        
+        // Format message time
+        function formatMessageTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) {
+                return 'Just now';
+            } else if (diffMins < 60) {
+                return `${diffMins}m`;
+            } else if (diffHours < 24) {
+                return `${diffHours}h`;
+            } else if (diffDays < 7) {
+                return `${diffDays}d`;
+            } else {
+                return date.toLocaleDateString();
+            }
+        }
+        
+        // Select chat
+        window.selectChat = async function(conversationId) {
+            const chat = chats.find(c => c.id === conversationId);
+            if (!chat) return;
+            
+            selectedChat = chat;
+            
+            // Update UI
+            document.querySelectorAll('.chat-list-item').forEach(item => item.classList.remove('active'));
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+            
+            // Enable message input
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendMessageBtn').disabled = false;
+            document.getElementById('attachFileBtn').disabled = false;
+            
+            // Get other participant info
+            const otherParticipantId = Object.keys(chat.participants).find(id => id !== currentUser.uid);
+            const otherUserSnapshot = await get(ref(db, 'users/' + otherParticipantId));
+            const otherUser = otherUserSnapshot.val();
+            
+            // Update chat header
+            document.getElementById('chatAvatar').src = otherUser?.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + otherParticipantId;
+            document.getElementById('chatAvatar').classList.remove('hidden');
+            document.getElementById('chatName').textContent = otherUser?.name || 'Member';
+            
+            // Update status
+            if (otherUser?.online) {
+                document.getElementById('chatStatus').textContent = 'Online';
+            } else if (otherUser?.lastSeen && otherUser?.settings?.showLastSeen !== false) {
+                const lastSeen = new Date(otherUser.lastSeen);
+                const now = new Date();
+                const diffMs = now - lastSeen;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMs / 3600000);
+                const diffDays = Math.floor(diffMs / 86400000);
+                
+                if (diffMins < 1) {
+                    document.getElementById('chatStatus').textContent = 'Just now';
+                } else if (diffMins < 60) {
+                    document.getElementById('chatStatus').textContent = `Last seen ${diffMins} min ago`;
+                } else if (diffHours < 24) {
+                    document.getElementById('chatStatus').textContent = `Last seen ${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+                } else {
+                    document.getElementById('chatStatus').textContent = `Last seen ${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
+                }
+            } else {
+                document.getElementById('chatStatus').textContent = 'Last seen hidden';
+            }
+            
+            // Store other user data for profile view
+            document.getElementById('profileViewAvatar').src = otherUser?.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + otherParticipantId;
+            document.getElementById('profileViewName').textContent = otherUser?.name || 'Member';
+            document.getElementById('profileViewEmail').textContent = otherUser?.settings?.showEmail ? otherUser.email : 'Not shared';
+            document.getElementById('profileViewPhone').textContent = otherUser?.settings?.showPhone ? (otherUser.phone || 'Not provided') : 'Not shared';
+            
+            // Update role badge
+            const roleClass = otherUser?.role === 'admin' ? 'admin' : otherUser?.role === 'banned' ? 'banned' : 'member';
+            document.getElementById('profileViewRole').innerHTML = `<span class="role-badge ${roleClass}">${otherUser?.role || 'member'}</span>`;
+            
+            // Update block button
+            const blockBtn = document.getElementById('blockUserBtn');
+            if (blockedUsers.includes(otherParticipantId)) {
+                blockBtn.textContent = 'Unblock User';
+                blockBtn.classList.remove('btn-danger');
+                blockBtn.classList.add('btn-primary');
+            } else {
+                blockBtn.textContent = 'Block User';
+                blockBtn.classList.remove('btn-primary');
+                blockBtn.classList.add('btn-danger');
+            }
+            
+            // Load messages
+            loadMessages(conversationId);
+            
+            // Mark as read
+            await update(ref(db, 'conversations/' + conversationId + '/unreadCount'), 0);
+        };
+        
+        // Load messages
+        async function loadMessages(conversationId) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = ''; // Clear
+            
+            // Remove existing listeners
+            if (messageListeners[conversationId]) {
+                messageListeners[conversationId]();
+            }
+            
+            // Set up real-time listener for new messages
+            const messagesRef = ref(db, 'messages/' + conversationId);
+            messageListeners[conversationId] = onValue(messagesRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const messages = [];
+                    snapshot.forEach(child => {
+                        messages.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    messages.sort((a, b) => a.timestamp - b.timestamp);
+                    
+                    messagesContainer.innerHTML = '';
+                    messages.forEach(message => {
+                        displayMessage(message);
+                    });
+                    
+                    // Scroll to bottom
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                    
+                    // Mark messages as read
+                    markMessagesAsRead(conversationId, messages);
+                }
+            });
+        }
+        
+        // Mark messages as read
+        async function markMessagesAsRead(conversationId, messages) {
+            if (!currentUserData?.settings?.readReceipts) return;
+            
+            const unreadMessages = messages.filter(m => 
+                m.senderId !== currentUser.uid && !m.read
+            );
+            
+            for (const message of unreadMessages) {
+                await update(ref(db, 'messages/' + conversationId + '/' + message.id), {
+                    read: true,
+                    readTimestamp: Date.now()
+                });
+            }
+        }
+        
+        // Display message
+        function displayMessage(message) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const isSent = message.senderId === currentUser.uid;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-bubble ${isSent ? 'sent' : 'received'} mb-4`;
+            messageDiv.id = 'message-' + message.id;
+            messageDiv.setAttribute('data-message-id', message.id);
+            
+            let content = '';
+            
+            if (message.imageUrl) {
+                content += `<img src="${message.imageUrl}" class="max-w-full rounded-lg mb-2 max-h-60 cursor-pointer" onclick="openLightbox('${message.imageUrl}')">`;
+            } else if (message.videoUrl) {
+                content += `<video src="${message.videoUrl}" class="w-full rounded-lg mb-2" controls></video>`;
+            } else if (message.fileUrl) {
+                content += `<a href="${message.fileUrl}" target="_blank" class="flex items-center gap-2 glass p-2 rounded-lg mb-2">
+                    <i class='bx bx-file text-cyan'></i>
+                    <span class="text-sm">${message.fileName || 'File'}</span>
+                </a>`;
+            }
+            
+            if (message.content) {
+                content += `<p class="text-sm">${message.content}</p>`;
+            }
+            
+            // Add timestamp and status
+            const timeStr = new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            let statusHtml = '';
+            
+            if (isSent && currentUserData?.settings?.readReceipts) {
+                if (message.read) {
+                    statusHtml = `<span class="message-status status-read"><i class='bx bx-check-double'></i></span>`;
+                } else if (message.delivered) {
+                    statusHtml = `<span class="message-status status-delivered"><i class='bx bx-check-double'></i></span>`;
+                } else {
+                    statusHtml = `<span class="message-status status-sent"><i class='bx bx-check'></i></span>`;
+                }
+            }
+            
+            messageDiv.innerHTML = `
+                ${content}
+                <div class="flex justify-end items-center mt-1">
+                    <span class="text-xs text-gray-400">${timeStr}</span>
+                    ${statusHtml}
+                </div>
+            `;
+            
+            // Add reactions container
+            const reactionsDiv = document.createElement('div');
+            reactionsDiv.className = 'message-reactions';
+            reactionsDiv.id = 'reactions-' + message.id;
+            
+            // Load existing reactions
+            if (message.reactions) {
+                Object.entries(message.reactions).forEach(([emoji, users]) => {
+                    const reactionSpan = document.createElement('span');
+                    reactionSpan.className = `message-reaction ${users.includes(currentUser.uid) ? 'selected' : ''}`;
+                    reactionSpan.textContent = emoji + ' ' + users.length;
+                    reactionSpan.onclick = (e) => {
+                        e.stopPropagation();
+                        toggleReaction(message.id, emoji);
+                    };
+                    reactionsDiv.appendChild(reactionSpan);
+                });
+            }
+            
+            messageDiv.appendChild(reactionsDiv);
+            
+            // Double click to react
+            messageDiv.ondblclick = (e) => {
+                e.preventDefault();
+                showReactionPicker(message.id, e);
+            };
+            
+            messagesContainer.appendChild(messageDiv);
+        }
+        
+        // Show reaction picker
+        function showReactionPicker(messageId, event) {
+            const messageDiv = document.getElementById('message-' + messageId);
+            const rect = messageDiv.getBoundingClientRect();
+            
+            // Remove any existing picker
+            const existingPicker = document.querySelector('.reaction-picker');
+            if (existingPicker) {
+                existingPicker.remove();
+            }
+            
+            // Create reaction picker
+            const picker = document.createElement('div');
+            picker.className = 'reaction-picker glass absolute z-50 p-2 rounded-lg flex gap-1';
+            picker.style.top = (rect.top - 50) + 'px';
+            picker.style.left = rect.left + 'px';
+            
+            const emojis = ['👍', '❤️', '😂', '😭', '🙏', '💯', '👌', '🥹'];
+            emojis.forEach(emoji => {
+                const btn = document.createElement('button');
+                btn.className = 'text-xl hover:scale-125 transition p-1';
+                btn.textContent = emoji;
+                btn.onclick = () => {
+                    toggleReaction(messageId, emoji);
+                    picker.remove();
+                };
+                picker.appendChild(btn);
+            });
+            
+            document.body.appendChild(picker);
+            
+            // Remove on click outside
+            setTimeout(() => {
+                document.addEventListener('click', function removePicker(e) {
+                    if (!picker.contains(e.target)) {
+                        picker.remove();
+                        document.removeEventListener('click', removePicker);
+                    }
+                });
+            }, 100);
+        }
+        
+        // Toggle reaction
+        async function toggleReaction(messageId, emoji) {
+            if (!selectedChat) return;
+            
+            const messageRef = ref(db, 'messages/' + selectedChat.id + '/' + messageId + '/reactions/' + emoji);
+            const snapshot = await get(messageRef);
+            
+            let users = snapshot.val() || [];
+            
+            if (users.includes(currentUser.uid)) {
+                users = users.filter(id => id !== currentUser.uid);
+            } else {
+                users.push(currentUser.uid);
+            }
+            
+            if (users.length === 0) {
+                await set(messageRef, null);
+            } else {
+                await set(messageRef, users);
+            }
+            
+            // Update UI
+            const reactionsDiv = document.getElementById('reactions-' + messageId);
+            if (reactionsDiv) {
+                // Reload message reactions
+                const updatedSnapshot = await get(ref(db, 'messages/' + selectedChat.id + '/' + messageId + '/reactions'));
+                const reactions = updatedSnapshot.val() || {};
+                
+                reactionsDiv.innerHTML = '';
+                Object.entries(reactions).forEach(([e, u]) => {
+                    const reactionSpan = document.createElement('span');
+                    reactionSpan.className = `message-reaction ${u.includes(currentUser.uid) ? 'selected' : ''}`;
+                    reactionSpan.textContent = e + ' ' + u.length;
+                    reactionSpan.onclick = (e) => {
+                        e.stopPropagation();
+                        toggleReaction(messageId, e);
+                    };
+                    reactionsDiv.appendChild(reactionSpan);
+                });
+            }
+        }
+        
+        // Send message
+        document.getElementById('sendMessageBtn')?.addEventListener('click', sendMessage);
+        document.getElementById('messageInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+            
+            if (!content || !selectedChat) return;
+            
+            try {
+                const messageRef = push(ref(db, 'messages/' + selectedChat.id));
+                const message = {
+                    content: content,
+                    senderId: currentUser.uid,
+                    timestamp: Date.now(),
+                    delivered: false,
+                    read: false
+                };
+                
+                await set(messageRef, message);
+                
+                // Update conversation last message
+                await update(ref(db, 'conversations/' + selectedChat.id), {
+                    lastMessage: message
+                });
+                
+                // Create notification for other participant
+                const otherParticipantId = Object.keys(selectedChat.participants).find(id => id !== currentUser.uid);
+                await set(ref(db, 'notifications/' + otherParticipantId + '/' + messageRef.key), {
+                    type: 'message',
+                    content: currentUserData.name + ' sent you a message',
+                    senderId: currentUser.uid,
+                    senderPhoto: currentUserData.photoURL,
+                    referenceId: selectedChat.id,
+                    timestamp: Date.now(),
+                    read: false
+                });
+                
+                input.value = '';
+                
+            } catch (error) {
+                console.error('Error sending message:', error);
+                showToast('Error sending message', 'error');
+            }
+        }
+        
+        // Attach file button
+        document.getElementById('attachFileBtn')?.addEventListener('click', () => {
+            document.getElementById('fileAttachmentModal').style.display = 'flex';
+        });
+        
+        // Attach file to message
+        window.attachFileToMessage = async function() {
+            const file = document.getElementById('messageFileUpload')?.files[0];
+            
+            if (!file) {
+                showToast('Please select a file', 'error');
+                return;
+            }
+            
+            try {
+                showToast('Uploading file...', 'info');
+                
+                // Determine resource type
+                const resourceType = file.type.startsWith('video/') ? 'video' : 
+                                    file.type.startsWith('image/') ? 'image' : 'raw';
+                
+                // Prepare FormData for Cloudinary
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                formData.append('cloud_name', CLOUDINARY_CLOUD_NAME);
+                formData.append('folder', 'eke-abiansi/messages');
+                
+                let uploadUrl = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/`;
+                if (resourceType === 'video') {
+                    uploadUrl += 'video/upload';
+                } else if (resourceType === 'image') {
+                    uploadUrl += 'image/upload';
+                } else {
+                    uploadUrl += 'raw/upload';
+                }
+                
+                const response = await fetch(uploadUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error?.message || 'Upload failed');
+                }
+                
+                // Send message with file
+                const messageRef = push(ref(db, 'messages/' + selectedChat.id));
+                const message = {
+                    senderId: currentUser.uid,
+                    timestamp: Date.now(),
+                    delivered: false,
+                    read: false
+                };
+                
+                if (resourceType === 'image') {
+                    message.imageUrl = data.secure_url;
+                } else if (resourceType === 'video') {
+                    message.videoUrl = data.secure_url;
+                } else {
+                    message.fileUrl = data.secure_url;
+                    message.fileName = file.name;
+                }
+                
+                await set(messageRef, message);
+                
+                // Update conversation last message
+                await update(ref(db, 'conversations/' + selectedChat.id), {
+                    lastMessage: message
+                });
+                
+                // Create notification
+                const otherParticipantId = Object.keys(selectedChat.participants).find(id => id !== currentUser.uid);
+                await set(ref(db, 'notifications/' + otherParticipantId + '/' + messageRef.key), {
+                    type: 'message',
+                    content: currentUserData.name + ' sent a ' + (resourceType === 'image' ? 'photo' : resourceType === 'video' ? 'video' : 'file'),
+                    senderId: currentUser.uid,
+                    senderPhoto: currentUserData.photoURL,
+                    referenceId: selectedChat.id,
+                    timestamp: Date.now(),
+                    read: false
+                });
+                
+                closeModal('fileAttachmentModal');
+                document.getElementById('messageFileUpload').value = '';
+                
+            } catch (error) {
+                console.error('Error uploading file:', error);
+                showToast('Error uploading file: ' + error.message, 'error');
+            }
+        };
+        
+        // Show user profile
+        window.showUserProfile = function() {
+            document.getElementById('messagesMainView').classList.add('hidden');
+            document.getElementById('userProfileView').classList.remove('hidden');
+        };
+        
+        // Show chat view
+        window.showChatView = function() {
+            document.getElementById('userProfileView').classList.add('hidden');
+            document.getElementById('messagesMainView').classList.remove('hidden');
+        };
+        
+        // Toggle block user
+        window.toggleBlockUser = async function() {
+            if (!selectedChat) return;
+            
+            const otherParticipantId = Object.keys(selectedChat.participants).find(id => id !== currentUser.uid);
+            
+            if (blockedUsers.includes(otherParticipantId)) {
+                // Unblock
+                blockedUsers = blockedUsers.filter(id => id !== otherParticipantId);
+                await update(ref(db, 'users/' + currentUser.uid), {
+                    blockedUsers: blockedUsers
+                });
+                showToast('User unblocked', 'success');
+                document.getElementById('blockUserBtn').textContent = 'Block User';
+                document.getElementById('blockUserBtn').classList.remove('btn-primary');
+                document.getElementById('blockUserBtn').classList.add('btn-danger');
+            } else {
+                // Block
+                blockedUsers.push(otherParticipantId);
+                await update(ref(db, 'users/' + currentUser.uid), {
+                    blockedUsers: blockedUsers
+                });
+                showToast('User blocked', 'success');
+                document.getElementById('blockUserBtn').textContent = 'Unblock User';
+                document.getElementById('blockUserBtn').classList.remove('btn-danger');
+                document.getElementById('blockUserBtn').classList.add('btn-primary');
+                
+                // Remove conversation from list
+                showChatView();
+                loadChats();
+            }
+        };
+        
+        // Load news with NewsAPI
+        async function loadNews(category = 'general') {
+            const newsFeed = document.getElementById('newsFeed');
+            const featuredNews = document.getElementById('featuredNews');
+            
+            if (!newsFeed) return;
+            
+            // Show loading skeletons
+            newsFeed.innerHTML = Array(6).fill(0).map(() => `
+                <div class="glass-card overflow-hidden">
+                    <div class="skeleton h-48 w-full"></div>
+                    <div class="p-4">
+                        <div class="skeleton h-4 w-3/4 mb-2"></div>
+                        <div class="skeleton h-3 w-full mb-2"></div>
+                        <div class="skeleton h-3 w-2/3"></div>
+                    </div>
+                </div>
+            `).join('');
+            
+            try {
+                const response = await fetch(`https://newsapi.org/v2/top-headlines?country=us&category=${category}&pageSize=12&apiKey=${NEWS_API_KEY}`);
+                const data = await response.json();
+                
+                if (data.articles && data.articles.length > 0) {
+                    // Update featured news
+                    if (featuredNews) {
+                        const featured = data.articles.slice(0, 3);
+                        featuredNews.innerHTML = featured.map(article => `
+                            <div class="swiper-slide">
+                                <div class="news-card glass-card overflow-hidden h-96 relative">
+                                    <img src="${article.urlToImage || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1000'}" 
+                                         class="w-full h-full object-cover">
+                                    <div class="news-overlay">
+                                        <h3 class="font-semibold text-lg mb-2">${article.title}</h3>
+                                        <p class="text-sm text-gray-300 mb-3">${article.description || ''}</p>
+                                        <a href="${article.url}" target="_blank" 
+                                           class="text-cyan text-sm hover:underline">Read More →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                    
+                    // Update news grid
+                    newsFeed.innerHTML = data.articles.map(article => `
+                        <div class="glass-card overflow-hidden card-hover">
+                            <img src="${article.urlToImage || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1000'}" 
+                                 class="h-48 w-full object-cover">
+                            <div class="p-4">
+                                <h3 class="font-semibold mb-2 line-clamp-2">${article.title}</h3>
+                                <p class="text-gray-400 text-sm mb-3 line-clamp-3">${article.description || ''}</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-500">${article.source.name}</span>
+                                    <a href="${article.url}" target="_blank" 
+                                       class="text-cyan text-sm hover:underline">Read</a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    const newsCount = document.getElementById('newsCount');
+                    if (newsCount) newsCount.textContent = data.articles.length;
+                }
+            } catch (error) {
+                console.error('Error loading news:', error);
+                newsFeed.innerHTML = '<div class="col-span-full text-center text-gray-400">Failed to load news</div>';
+            }
+        }
+        
+        // Filter news by category
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                loadNews(btn.dataset.category);
+            });
+        });
+        
+        // Load announcements
+        async function loadAnnouncements() {
+            const announcementsFeed = document.getElementById('announcementFeed');
+            if (!announcementsFeed) return;
+            
+            try {
+                const snapshot = await get(query(ref(db, 'announcements'), limitToLast(10)));
+                
+                if (snapshot.exists()) {
+                    const announcements = [];
+                    snapshot.forEach(child => {
+                        announcements.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    announcements.reverse(); // Show newest first
+                    
+                    announcementsFeed.innerHTML = announcements.map(announcement => `
+                        <div class="glass p-6 card-hover" data-aos="fade-up">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-cyan/20 flex items-center justify-center">
+                                    <i class='bx bx-megaphone text-cyan'></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="font-semibold">${announcement.title}</h3>
+                                        <span class="text-xs text-gray-400">
+                                            ${new Date(announcement.timestamp).toLocaleDateString()}
+                                        </span>
+                                    </div>
+                                    <p class="text-gray-400 text-sm">${announcement.message}</p>
+                                    ${announcement.attachment ? `
+                                        <a href="${announcement.attachment}" class="inline-block mt-3 text-cyan text-sm">
+                                            <i class='bx bx-link'></i> View Attachment
+                                        </a>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    const announcementCount = document.getElementById('announcementCount');
+                    if (announcementCount) announcementCount.textContent = announcements.length;
+                    
+                    const lastUpdated = document.getElementById('lastUpdated');
+                    if (lastUpdated) lastUpdated.textContent = 'Last updated: ' + new Date().toLocaleTimeString();
+                } else {
+                    announcementsFeed.innerHTML = '<div class="text-center text-gray-400">No announcements yet</div>';
+                }
+            } catch (error) {
+                console.error('Error loading announcements:', error);
+            }
+        }
+        
+        // Load meetings
+        async function loadMeetings() {
+            const meetingsFeed = document.getElementById('meetingsFeed');
+            if (!meetingsFeed) return;
+            
+            try {
+                const snapshot = await get(ref(db, 'meetings'));
+                
+                if (snapshot.exists()) {
+                    const meetings = [];
+                    snapshot.forEach(child => {
+                        meetings.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    // Sort by date
+                    meetings.sort((a, b) => a.date - b.date);
+                    
+                    // Filter upcoming meetings
+                    const now = Date.now();
+                    const upcoming = meetings.filter(m => m.date > now);
+                    
+                    meetingsFeed.innerHTML = upcoming.map(meeting => `
+                        <div class="glass-card p-6 card-hover" data-aos="fade-up">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-cyan/20 flex flex-col items-center justify-center">
+                                    <span class="text-xs">${new Date(meeting.date).toLocaleString('default', { month: 'short' })}</span>
+                                    <span class="text-lg font-bold">${new Date(meeting.date).getDate()}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold mb-1">${meeting.title}</h3>
+                                    <p class="text-sm text-gray-400 mb-2">${meeting.venue}</p>
+                                    <div class="flex items-center gap-2 text-xs">
+                                        <span class="text-cyan">${new Date(meeting.date).toLocaleTimeString()}</span>
+                                        <span class="text-gray-600">•</span>
+                                        <span class="text-gray-400">${meeting.attendees || 0} attending</span>
+                                    </div>
+                                    <button onclick="rsvpMeeting('${meeting.id}')" 
+                                            class="mt-3 text-sm text-cyan hover:underline">
+                                        RSVP →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    const meetingCount = document.getElementById('meetingCount');
+                    if (meetingCount) meetingCount.textContent = upcoming.length;
+                    
+                    // Generate calendar
+                    generateCalendar(meetings);
+                }
+            } catch (error) {
+                console.error('Error loading meetings:', error);
+            }
+        }
+        
+        // Generate calendar
+        function generateCalendar(meetings) {
+            const calendar = document.getElementById('meetingsCalendar');
+            if (!calendar) return;
+            
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            
+            let html = days.map(day => `
+                <div class="text-center text-xs text-gray-400 py-2">${day}</div>
+            `).join('');
+            
+            // Get current month
+            const now = new Date();
+            const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+            const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            
+            // Add empty cells for days before first day
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                html += '<div class="aspect-square p-2 text-gray-700"></div>';
+            }
+            
+            // Add days of month
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const hasMeeting = meetings.some(m => {
+                    const meetingDate = new Date(m.date).getDate();
+                    return meetingDate === day;
+                });
+                
+                html += `
+                    <div class="aspect-square p-2 glass-card hover:border-cyan cursor-pointer relative">
+                        <span class="text-sm">${day}</span>
+                        ${hasMeeting ? '<span class="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-cyan rounded-full"></span>' : ''}
+                    </div>
+                `;
+            }
+            
+            calendar.innerHTML = html;
+        }
+        
+        // Load meeting gallery
+        async function loadMeetingGallery(reset = false) {
+            const galleryFeed = document.getElementById('meetingGalleryFeed');
+            if (!galleryFeed) return;
+            
+            if (reset) {
+                meetingGalleryPage = 1;
+                galleryFeed.innerHTML = '';
+            }
+            
+            if (loadingMoreMeetings) return;
+            loadingMoreMeetings = true;
+            
+            try {
+                const snapshot = await get(query(ref(db, 'meetingGallery'), limitToLast(meetingGalleryPage * 12)));
+                
+                if (snapshot.exists()) {
+                    const items = [];
+                    snapshot.forEach(child => {
+                        items.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    items.reverse();
+                    
+                    galleryFeed.innerHTML = items.map(item => `
+                        <div class="meeting-gallery-item glass-card overflow-hidden relative group">
+                            ${item.type === 'video' ? `
+                                <video src="${item.videoUrl}" class="w-full h-48 object-cover" poster="${item.thumbnail || ''}"></video>
+                                <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 group-hover:opacity-100 transition" onclick="playVideo('${item.videoUrl}')">
+                                    <i class='bx bx-play-circle text-5xl text-cyan'></i>
+                                </div>
+                            ` : `
+                                <img src="${item.imageUrl}" 
+                                     class="w-full h-48 object-cover hover:scale-110 transition duration-500 cursor-pointer"
+                                     onclick="openLightbox('${item.imageUrl}')"
+                                     loading="lazy">
+                            `}
+                            <div class="p-3">
+                                <p class="text-sm font-semibold">${item.title || 'Meeting'}</p>
+                                <p class="text-xs text-gray-400 mt-1">${item.description || ''}</p>
+                                <p class="text-xs text-gray-500 mt-1">${new Date(item.timestamp).toLocaleDateString()}</p>
+                            </div>
+                            <button class="delete-btn absolute top-2 right-2 bg-red-500/80 rounded-full p-1" onclick="deleteGalleryItem('${item.id}', '${item.type}')">
+                                <i class='bx bx-trash text-white'></i>
+                            </button>
+                        </div>
+                    `).join('');
+                    
+                    meetingGalleryPage++;
+                }
+            } catch (error) {
+                console.error('Error loading meeting gallery:', error);
+            } finally {
+                loadingMoreMeetings = false;
+            }
+        }
+        
+        // Load gallery from Firebase (images stored on Cloudinary)
+        async function loadGallery() {
+            const galleryFeed = document.getElementById('galleryFeed');
+            if (!galleryFeed) return;
+            
+            // Show loading skeleton
+            galleryFeed.innerHTML = Array(8).fill(0).map(() => `
+                <div class="glass-card overflow-hidden">
+                    <div class="skeleton h-48 w-full"></div>
+                </div>
+            `).join('');
+            
+            try {
+                const snapshot = await get(query(ref(db, 'gallery'), limitToLast(20)));
+                
+                if (snapshot.exists()) {
+                    const images = [];
+                    snapshot.forEach(child => {
+                        images.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    images.reverse(); // Show newest first
+                    
+                    if (images.length === 0) {
+                        galleryFeed.innerHTML = '<div class="col-span-full text-center text-gray-400">No images yet</div>';
+                        return;
+                    }
+                    
+                    galleryFeed.innerHTML = images.map(image => `
+                        <div class="glass-card overflow-hidden cursor-pointer gallery-item relative group" 
+                             onclick="openLightbox('${image.imageUrl}')"
+                             data-category="${image.category || 'community'}">
+                            <!-- Cloudinary badge -->
+                            <div class="absolute top-2 right-2 z-10 bg-black/60 backdrop-blur-sm rounded-full px-2 py-1 text-xs flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
+                                <i class='bx bx-cloud text-cyan'></i>
+                                <span class="text-gray-300">Cloudinary</span>
+                            </div>
+                            
+                            <!-- Image -->
+                            <img src="${image.imageUrl}" 
+                                 class="w-full h-48 object-cover hover:scale-110 transition duration-500"
+                                 alt="${image.caption || 'Gallery image'}"
+                                 loading="lazy">
+                            
+                            <!-- Delete button -->
+                            <button class="delete-btn absolute top-2 left-2 bg-red-500/80 rounded-full p-1 z-20" onclick="event.stopPropagation(); deleteGalleryItem('${image.id}', 'image')">
+                                <i class='bx bx-trash text-white'></i>
+                            </button>
+                            
+                            <!-- Image info overlay -->
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 transform translate-y-full group-hover:translate-y-0 transition">
+                                ${image.caption ? `<p class="text-sm text-white mb-1">${image.caption}</p>` : ''}
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="text-gray-300">
+                                        <i class='bx bx-user'></i> ${image.uploadedByName || 'Member'}
+                                    </span>
+                                    <span class="text-gray-400">
+                                        ${new Date(image.timestamp).toLocaleDateString()}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Category badge -->
+                            <div class="absolute bottom-2 left-2 bg-cyan-600/80 rounded-full px-2 py-0.5 text-xs">
+                                ${image.category || 'community'}
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    galleryFeed.innerHTML = '<div class="col-span-full text-center text-gray-400">No images yet. Be the first to upload!</div>';
+                }
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+                galleryFeed.innerHTML = '<div class="col-span-full text-center text-red-400">Error loading gallery</div>';
+            }
+        }
+        
+        // Delete gallery item
+        window.deleteGalleryItem = async function(itemId, type) {
+            if (!confirm('Are you sure you want to delete this item? This cannot be undone.')) return;
+            
+            try {
+                // Delete from database
+                if (type === 'video') {
+                    await set(ref(db, 'meetingGallery/' + itemId), null);
+                } else {
+                    await set(ref(db, 'gallery/' + itemId), null);
+                }
+                
+                showToast('Item deleted successfully', 'success');
+                
+                // Refresh the gallery
+                if (type === 'video') {
+                    loadMeetingGallery(true);
+                } else {
+                    loadGallery();
+                }
+                
+            } catch (error) {
+                console.error('Error deleting item:', error);
+                showToast('Error deleting item', 'error');
+            }
+        };
+        
+        // Play video
+        window.playVideo = function(videoUrl) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            if (videoPlayer) {
+                videoPlayer.src = videoUrl;
+                const videoModal = document.getElementById('videoModal');
+                if (videoModal) videoModal.style.display = 'flex';
+                videoPlayer.play();
+            }
+        };
+        
+        // Upload video
+        window.uploadVideo = async function() {
+            const file = document.getElementById('videoUpload')?.files[0];
+            const title = document.getElementById('videoTitle')?.value;
+            const description = document.getElementById('videoDescription')?.value;
+            const year = document.getElementById('videoYear')?.value;
+            
+            if (!file) {
+                showToast('Please select a video', 'error');
+                return;
+            }
+            
+            if (!title) {
+                showToast('Please enter a title', 'error');
+                return;
+            }
+            
+            // Validate file size (max 100MB)
+            if (file.size > 100 * 1024 * 1024) {
+                showToast('Video must be less than 100MB', 'error');
+                return;
+            }
+            
+            try {
+                showToast('Uploading video to Cloudinary...', 'info');
+                
+                // Prepare FormData for Cloudinary
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                formData.append('cloud_name', CLOUDINARY_CLOUD_NAME);
+                formData.append('folder', 'eke-abiansi/meetings');
+                formData.append('resource_type', 'video');
+                
+                // Upload to Cloudinary
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/video/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error?.message || 'Upload failed');
+                }
+                
+                // Get current user display name
+                const user = auth.currentUser;
+                const userName = user.displayName || 'Member';
+                
+                // Save to Firebase Database
+                const newRef = push(ref(db, 'meetingGallery'));
+                await set(newRef, {
+                    videoUrl: data.secure_url,
+                    type: 'video',
+                    title: title,
+                    description: description,
+                    year: year,
+                    uploadedBy: user.uid,
+                    uploadedByName: userName,
+                    timestamp: Date.now(),
+                    duration: data.duration,
+                    format: data.format,
+                    bytes: data.bytes
+                });
+                
+                showToast('Video uploaded successfully!', 'success');
+                closeModal('uploadVideoModal');
+                
+                // Clear the form
+                const videoUpload = document.getElementById('videoUpload');
+                const videoTitle = document.getElementById('videoTitle');
+                const videoDescription = document.getElementById('videoDescription');
+                
+                if (videoUpload) videoUpload.value = '';
+                if (videoTitle) videoTitle.value = '';
+                if (videoDescription) videoDescription.value = '';
+                
+                loadMeetingGallery(true); // Refresh gallery
+                
+            } catch (error) {
+                console.error('Error uploading video:', error);
+                showToast('Error uploading video: ' + error.message, 'error');
+            }
+        };
+        
+        // Load members directory
+        async function loadMembers() {
+            const membersGrid = document.getElementById('membersGrid');
+            if (!membersGrid) return;
+            
+            try {
+                const snapshot = await get(ref(db, 'users'));
+                
+                if (snapshot.exists()) {
+                    const members = [];
+                    snapshot.forEach(child => {
+                        const member = child.val();
+                        // Don't show banned users or current user
+                        if (member.role !== 'banned' && child.key !== currentUser?.uid) {
+                            members.push({ uid: child.key, ...member });
+                        }
+                    });
+                    
+                    membersGrid.innerHTML = members.map(member => {
+                        const roleClass = member.role === 'admin' ? 'admin' : 'member';
+                        return `
+                            <div class="glass-card p-4 text-center card-hover" data-aos="fade-up">
+                                <img src="${member.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + member.uid}" 
+                                     class="w-20 h-20 rounded-full mx-auto mb-3 border-2 border-cyan/30">
+                                <h3 class="font-semibold">${member.name}</h3>
+                                <div class="mt-2">
+                                    <span class="role-badge ${roleClass}">${member.role || 'member'}</span>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Joined ${new Date(member.joinDate).toLocaleDateString()}</p>
+                                <button class="mt-3 text-cyan text-sm hover:underline" onclick="sendMessageRequest('${member.uid}')">
+                                    Send Message Request
+                                </button>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            } catch (error) {
+                console.error('Error loading members:', error);
+            }
+        }
+        
+        // Send message request
+        window.sendMessageRequest = async function(memberId) {
+            if (!currentUser) return;
+            
+            try {
+                // Check if conversation already exists
+                let existingConv = null;
+                for (const conv of chats) {
+                    if (conv.participants && conv.participants[memberId] && conv.participants[currentUser.uid]) {
+                        existingConv = conv;
+                        break;
+                    }
+                }
+                
+                if (existingConv) {
+                    showToast('Conversation already exists', 'info');
+                    showSection('messages');
+                    return;
+                }
+                
+                // Create new conversation with pending request
+                const convRef = push(ref(db, 'conversations'));
+                await set(convRef, {
+                    participants: {
+                        [currentUser.uid]: {
+                            pendingRequest: true
+                        },
+                        [memberId]: {}
+                    },
+                    createdAt: Date.now()
+                });
+                
+                // Get member data
+                const memberSnapshot = await get(ref(db, 'users/' + memberId));
+                const memberData = memberSnapshot.val();
+                
+                // Create notification for the other user
+                await set(ref(db, 'notifications/' + memberId + '/' + convRef.key), {
+                    type: 'messageRequest',
+                    content: currentUserData?.name + ' wants to message you',
+                    senderId: currentUser.uid,
+                    senderPhoto: currentUserData?.photoURL,
+                    referenceId: convRef.key,
+                    timestamp: Date.now(),
+                    read: false,
+                    handled: false
+                });
+                
+                showToast('Message request sent', 'success');
+                
+            } catch (error) {
+                console.error('Error sending message request:', error);
+                showToast('Error sending message request', 'error');
+            }
+        };
+        
+        // Upload image to Cloudinary
+        window.uploadImage = async function() {
+            const file = document.getElementById('imageUpload')?.files[0];
+            const category = document.getElementById('imageCategory')?.value;
+            const caption = document.getElementById('imageCaption')?.value;
+            
+            if (!file) {
+                showToast('Please select an image', 'error');
+                return;
+            }
+            
+            // Validate file type
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select an image file', 'error');
+                return;
+            }
+            
+            // Validate file size (max 5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Image must be less than 5MB', 'error');
+                return;
+            }
+            
+            try {
+                showToast('Uploading to Cloudinary...', 'info');
+                
+                // Prepare FormData for Cloudinary
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                formData.append('cloud_name', CLOUDINARY_CLOUD_NAME);
+                formData.append('folder', 'eke-abiansi/gallery');
+                
+                // Upload to Cloudinary
+                const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error?.message || 'Upload failed');
+                }
+                
+                // Get current user display name
+                const user = auth.currentUser;
+                const userName = user.displayName || 'Member';
+                
+                // Save to Firebase Database (only metadata, image is on Cloudinary)
+                const newRef = push(ref(db, 'gallery'));
+                await set(newRef, {
+                    imageUrl: data.secure_url,
+                    publicId: data.public_id,
+                    category: category,
+                    caption: caption,
+                    uploadedBy: user.uid,
+                    uploadedByName: userName,
+                    timestamp: Date.now(),
+                    width: data.width,
+                    height: data.height,
+                    format: data.format,
+                    bytes: data.bytes
+                });
+                
+                showToast('Image uploaded to Cloudinary successfully!', 'success');
+                closeModal('uploadModal');
+                
+                // Clear the form
+                const imageUpload = document.getElementById('imageUpload');
+                const imageCaption = document.getElementById('imageCaption');
+                
+                if (imageUpload) imageUpload.value = '';
+                if (imageCaption) imageCaption.value = '';
+                
+                loadGallery(); // Refresh gallery
+                
+            } catch (error) {
+                console.error('Error uploading to Cloudinary:', error);
+                showToast('Error uploading image: ' + error.message, 'error');
+            }
+        };
+        
+        // RSVP to meeting
+        window.rsvpMeeting = async function(meetingId) {
+            try {
+                const user = auth.currentUser;
+                const rsvpRef = ref(db, `meetings/${meetingId}/rsvps/${user.uid}`);
+                await set(rsvpRef, {
+                    uid: user.uid,
+                    name: user.displayName,
+                    timestamp: Date.now()
+                });
+                
+                showToast('You\'re attending!', 'success');
+            } catch (error) {
+                console.error('Error RSVP:', error);
+                showToast('Error RSVPing', 'error');
+            }
+        };
+        
+        // Open lightbox
+        window.openLightbox = function(imageUrl) {
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxModal = document.getElementById('lightboxModal');
+            
+            if (lightboxImage && lightboxModal) {
+                lightboxImage.src = imageUrl;
+                lightboxModal.style.display = 'flex';
+            }
+        };
+        
+        // Close modal
+        window.closeModal = function(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.style.display = 'none';
+        };
+        
+        // Toggle expandable section
+        window.toggleExpandable = function(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('i');
+            
+            if (content && icon) {
+                content.classList.toggle('expanded');
+                icon.classList.toggle('rotate-180');
+            }
+        };
+        
+        // Quick actions
+        window.quickAction = function(action) {
+            switch(action) {
+                case 'share':
+                    showToast('Share feature coming soon!', 'info');
+                    break;
+                case 'event':
+                    showToast('Creating events requires admin privileges', 'warning');
+                    break;
+                case 'photo':
+                    if (uploadModal) uploadModal.style.display = 'flex';
+                    break;
+                case 'message':
+                    showSection('messages');
+                    break;
+                default:
+                    showToast('Action not available', 'info');
+            }
+            if (quickActions) quickActions.classList.remove('show');
+        };
+        
+        // Section navigation
+        window.showSection = function(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const sectionElement = document.getElementById(sectionName + 'Section');
+            if (sectionElement) {
+                sectionElement.classList.remove('hidden');
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const navLink = document.getElementById('nav-' + sectionName);
+            if (navLink) {
+                navLink.classList.add('active');
+            }
+            
+            // Close sidebar on mobile
+            if (window.innerWidth <= 1024 && sidebar) {
+                sidebar.classList.remove('open');
+            }
+            
+            // Load section-specific data
+            if (sectionName === 'profile') {
+                loadProfile();
+            } else if (sectionName === 'meetingGallery') {
+                loadMeetingGallery(true);
+            } else if (sectionName === 'messages') {
+                // Show main messages view
+                document.getElementById('messagesMainView').classList.remove('hidden');
+                document.getElementById('userProfileView').classList.add('hidden');
+            }
+        };
+        
+        // Load profile data
+        async function loadProfile() {
+            if (!currentUser || !currentUserData) return;
+            
+            const profilePicture = document.getElementById('profilePicture');
+            const profileName = document.getElementById('profileName');
+            const profileEmail = document.getElementById('profileEmail');
+            const profilePhone = document.getElementById('profilePhone');
+            const profileRole = document.getElementById('profileRole');
+            const profileJoinDate = document.getElementById('profileJoinDate');
+            
+            if (profilePicture) {
+                profilePicture.src = currentUserData.photoURL || currentUser.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + currentUser.uid;
+            }
+            if (profileName) profileName.value = currentUserData.name || currentUser.displayName || '';
+            if (profileEmail) profileEmail.value = currentUserData.email || currentUser.email || '';
+            if (profilePhone) profilePhone.value = currentUserData.phone || '';
+            if (profileRole) profileRole.value = currentUserData.role || 'member';
+            if (profileJoinDate) profileJoinDate.value = currentUserData.joinDate ? new Date(currentUserData.joinDate).toLocaleDateString() : '';
+            
+            // Load settings
+            const showEmailToggle = document.getElementById('showEmailToggle');
+            const showPhoneToggle = document.getElementById('showPhoneToggle');
+            const showLastSeenToggle = document.getElementById('showLastSeenToggle');
+            const readReceiptsToggle = document.getElementById('readReceiptsToggle');
+            const showInDirectoryToggle = document.getElementById('showInDirectoryToggle');
+            
+            if (showEmailToggle) showEmailToggle.checked = currentUserData.settings?.showEmail || false;
+            if (showPhoneToggle) showPhoneToggle.checked = currentUserData.settings?.showPhone || false;
+            if (showLastSeenToggle) showLastSeenToggle.checked = currentUserData.settings?.showLastSeen !== false;
+            if (readReceiptsToggle) readReceiptsToggle.checked = currentUserData.settings?.readReceipts !== false;
+            if (showInDirectoryToggle) showInDirectoryToggle.checked = currentUserData.settings?.showInDirectory !== false;
+        }
+        
+        // Update profile
+        document.getElementById('updateProfileBtn')?.addEventListener('click', async () => {
+            if (!currentUser) return;
+            
+            const phone = document.getElementById('profilePhone')?.value;
+            
+            try {
+                await update(ref(db, 'users/' + currentUser.uid), {
+                    phone: phone,
+                    settings: {
+                        showEmail: document.getElementById('showEmailToggle')?.checked || false,
+                        showPhone: document.getElementById('showPhoneToggle')?.checked || false,
+                        showLastSeen: document.getElementById('showLastSeenToggle')?.checked !== false,
+                        readReceipts: document.getElementById('readReceiptsToggle')?.checked !== false,
+                        showInDirectory: document.getElementById('showInDirectoryToggle')?.checked !== false
+                    }
+                });
+                
+                showToast('Profile updated successfully', 'success');
+            } catch (error) {
+                console.error('Error updating profile:', error);
+                showToast('Error updating profile', 'error');
+            }
+        });
+        
+        // Change password
+        document.getElementById('changePasswordBtn')?.addEventListener('click', async () => {
+            if (!currentUser) return;
+            
+            const currentPassword = document.getElementById('currentPassword')?.value;
+            const newPassword = document.getElementById('newPassword')?.value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword')?.value;
+            
+            if (!currentPassword || !newPassword || !confirmNewPassword) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmNewPassword) {
+                showToast('New passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            try {
+                const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+                await reauthenticateWithCredential(currentUser, credential);
+                await updatePassword(currentUser, newPassword);
+                
+                showToast('Password changed successfully', 'success');
+                
+                // Clear fields
+                const currentPass = document.getElementById('currentPassword');
+                const newPass = document.getElementById('newPassword');
+                const confirmNewPass = document.getElementById('confirmNewPassword');
+                
+                if (currentPass) currentPass.value = '';
+                if (newPass) newPass.value = '';
+                if (confirmNewPass) confirmNewPass.value = '';
+                
+            } catch (error) {
+                console.error('Error changing password:', error);
+                if (error.code === 'auth/wrong-password') {
+                    showToast('Current password is incorrect', 'error');
+                } else {
+                    showToast('Error changing password', 'error');
+                }
+            }
+        });
+        
+        // Change profile picture
+        document.getElementById('changeProfilePic')?.addEventListener('click', () => {
+            // Create hidden file input
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = async (e) => {
+                const file = e.target?.files?.[0];
+                if (!file || !currentUser) return;
+                
+                try {
+                    showToast('Uploading profile picture...', 'info');
+                    
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                    formData.append('cloud_name', CLOUDINARY_CLOUD_NAME);
+                    formData.append('folder', 'eke-abiansi/profiles');
+                    
+                    const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error?.message || 'Upload failed');
+                    }
+                    
+                    // Update user profile
+                    await update(ref(db, 'users/' + currentUser.uid), {
+                        photoURL: data.secure_url
+                    });
+                    
+                    // Update UI
+                    const profilePicture = document.getElementById('profilePicture');
+                    if (profilePicture) profilePicture.src = data.secure_url;
+                    
+                    const userProfile = document.getElementById('userProfile');
+                    if (userProfile && currentUserData) {
+                        userProfile.innerHTML = `
+                            <img src="${data.secure_url}" class="w-10 h-10 rounded-full border border-cyan/30">
+                            <div>
+                                <p class="text-sm font-medium">${currentUserData.name}</p>
+                                <p class="text-xs text-gray-400 truncate">${currentUserData.email}</p>
+                            </div>
+                        `;
+                    }
+                    
+                    showToast('Profile picture updated', 'success');
+                    
+                } catch (error) {
+                    console.error('Error uploading profile picture:', error);
+                    showToast('Error uploading picture', 'error');
+                }
+            };
+            input.click();
+        });
+        
+        // Toggle sidebar on mobile
+        if (menuToggle && sidebar) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('open');
+            });
+        }
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 1024 && sidebar && menuToggle) {
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('open');
+                }
+            }
+        });
+        
+        // Toggle quick actions
+        if (fab && quickActions) {
+            fab.addEventListener('click', () => {
+                quickActions.classList.toggle('show');
+            });
+        }
+        
+        // Close quick actions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (fab && quickActions && !fab.contains(e.target) && !quickActions.contains(e.target)) {
+                quickActions.classList.remove('show');
+            }
+        });
+        
+        // Upload button
+        if (uploadBtn && uploadModal) {
+            uploadBtn.addEventListener('click', () => {
+                uploadModal.style.display = 'flex';
+            });
+        }
+        
+        // Upload video button
+        if (uploadVideoBtn && uploadVideoModal) {
+            uploadVideoBtn.addEventListener('click', () => {
+                uploadVideoModal.style.display = 'flex';
+            });
+        }
+        
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+        
+        // Logout
+        document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+            await logout();
+        });
+        
+        window.logout = async function() {
+            try {
+                // Update online status
+                if (currentUser) {
+                    await update(ref(db, 'users/' + currentUser.uid), {
+                        online: false,
+                        lastSeen: Date.now()
+                    });
+                }
+                
+                await signOut(auth);
+                showToast('Logged out successfully', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } catch (error) {
+                console.error('Logout error:', error);
+                showToast('Error logging out', 'error');
+            }
+        };
+        
+        // Initialize Swiper for featured news
+        if (document.querySelector('.featuredSwiper')) {
+            new Swiper('.featuredSwiper', {
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                effect: 'fade',
+                fadeEffect: {
+                    crossFade: true
+                }
+            });
+        }
+        
+        // Search members
+        document.getElementById('memberSearch')?.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const members = document.querySelectorAll('#membersGrid .glass-card');
+            
+            members.forEach(member => {
+                const name = member.querySelector('h3')?.textContent.toLowerCase() || '';
+                if (name.includes(searchTerm)) {
+                    member.style.display = 'block';
+                } else {
+                    member.style.display = 'none';
+                }
+            });
+        });
+        
+        // Initialize AOS
+        if (window.AOS) {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 100
+            });
+        }
+        
+        // Calendar/List view toggle
+        window.toggleCalendarView = function() {
+            const calendarView = document.querySelector('.calendar-view');
+            const listView = document.querySelector('.list-view');
+            
+            if (calendarView && listView) {
+                calendarView.style.display = 'block';
+                listView.style.display = 'grid';
+            }
+        };
+        
+        window.toggleListView = function() {
+            const calendarView = document.querySelector('.calendar-view');
+            const listView = document.querySelector('.list-view');
+            
+            if (calendarView && listView) {
+                calendarView.style.display = 'none';
+                listView.style.display = 'grid';
+            }
+        };
+    </script>
+    
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+</body>
+</html>

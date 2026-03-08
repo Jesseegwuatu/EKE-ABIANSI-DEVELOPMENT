@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eke Abiansi Development - Home</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="https://api.dicebear.com/7.x/identicon/svg?seed=EkeAbiansi&backgroundColor=cyan">
+    
+    <!-- TAILWIND CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ffff',
+                        secondary: '#ff00ff',
+                        accent: '#ffff00',
+                        dark: '#020617',
+                        'dark-light': '#0f172a',
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite',
+                        'slide-in': 'slideIn 0.6s ease-out',
+                        'fade-in': 'fadeIn 1s ease-in',
+                        'scale-up': 'scaleUp 0.5s ease-out',
+                        'typing': 'typing 3.5s steps(40, end)',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 20px rgba(0, 255, 255, 0.2)',
+                                borderColor: 'rgba(0, 255, 255, 0.3)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 40px rgba(0, 255, 255, 0.6)',
+                                borderColor: 'rgba(0, 255, 255, 0.8)'
+                            }
+                        },
+                        slideIn: {
+                            '0%': { 
+                                transform: 'translateX(-100%)',
+                                opacity: '0'
+                            },
+                            '100%': { 
+                                transform: 'translateX(0)',
+                                opacity: '1'
+                            }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        scaleUp: {
+                            '0%': { 
+                                transform: 'scale(0.9)',
+                                opacity: '0'
+                            },
+                            '100%': { 
+                                transform: 'scale(1)',
+                                opacity: '1'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- ICONS -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- SWIPER -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 255, 0, 0.05) 0%, transparent 50%);
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 255, 255, 0.2);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 255, 255, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(0, 255, 255, 0.2);
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+        
+        /* News Card */
+        .news-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            transition: all 0.5s ease;
+        }
+        
+        .news-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .news-card img {
+            transition: all 0.5s ease;
+        }
+        
+        .news-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .news-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(2, 6, 23, 0.9), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .news-card:hover .news-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0.05) 25%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                rgba(255, 255, 255, 0.05) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+        }
+        
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-container {
+            text-align: center;
+        }
+        
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid transparent;
+            border-top: 4px solid cyan;
+            border-right: 4px solid magenta;
+            border-bottom: 4px solid yellow;
+            border-left: 4px solid cyan;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .loader-text {
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, cyan, magenta, yellow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Countdown Timer */
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .countdown-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: cyan;
+            line-height: 1;
+        }
+        
+        .countdown-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Stats Card */
+        .stat-card {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            to {
+                transform: translateX(200%);
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: cyan;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00cccc;
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(45deg, cyan, magenta, yellow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: rgba(0, 255, 255, 0.1);
+            color: cyan;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: cyan;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .btn-outline:hover {
+            border-color: cyan;
+            background: rgba(0, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .countdown-item {
+                min-width: 60px;
+                padding: 0.5rem;
+            }
+            
+            .countdown-value {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Selection */
+        ::selection {
+            background: cyan;
+            color: #020617;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-gradient"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+    
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+        <div class="loader-container">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Eke Abiansi</div>
+            <p class="text-gray-400 mt-4 text-sm">Welcome to the community...</p>
+        </div>
+    </div>
+    
+    <!-- NAVBAR -->
+    <nav class="navbar fixed w-full z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <img src="Logo_3.jpg" 
+                 class="w-10 h-10 rounded-full border border-cyan/30">
+            <h1 class="text-xl font-semibold gradient-text">Eke Abiansi</h1>
+        </div>
+        
+        <div class="hidden md:flex gap-8 text-sm">
+            <a href="#" class="hover:text-cyan-400 transition">Home</a>
+            <a href="#entertainment" class="hover:text-cyan-400 transition">Entertainment</a>
+            <a href="#announcements" class="hover:text-cyan-400 transition">Announcements</a>
+            <a href="#meetings" class="hover:text-cyan-400 transition">Meetings</a>
+            <a href="#gallery" class="hover:text-cyan-400 transition">Gallery</a>
+            <a href="#about" class="hover:text-cyan-400 transition">About</a>
+        </div>
+        
+        <div class="flex gap-3">
+            <a href="login.html" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-sm transition">
+                Login
+            </a>
+            <a href="register.html" class="px-4 py-2 rounded-lg glass text-sm hover:border-cyan transition">
+                Register
+            </a>
+        </div>
+    </nav>
+    
+    <!-- HERO SECTION -->
+    <section class="hero pt-36 pb-24 text-center px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-float">
+                Welcome to 
+                <span class="gradient-text">Eke Abiansi</span>
+            </h1>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-8">
+                Join the most vibrant community of creators, innovators, and cultural enthusiasts. 
+                Stay connected, share experiences, and grow together.
+            </p>
+            
+            <!-- Stats Counter -->
+            <div class="flex justify-center gap-8 mb-12">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan" id="memberCount">0</div>
+                    <div class="text-xs text-gray-400">Community Members</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan" id="eventCount">0</div>
+                    <div class="text-xs text-gray-400">Upcoming Events</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-cyan" id="photoCount">0</div>
+                    <div class="text-xs text-gray-400">Gallery Photos</div>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 justify-center">
+                <a href="register.html" class="btn-primary">
+                    Join the Community <i class='bx bx-right-arrow-alt ml-2'></i>
+                </a>
+                <a href="#entertainment" class="btn-outline">
+                    Explore <i class='bx bx-chevron-down ml-2'></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class='bx bx-chevron-down text-2xl text-gray-400'></i>
+        </div>
+    </section>
+    
+    <!-- ENTERTAINMENT FEED -->
+    <section id="entertainment" class="px-6 py-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">🔥 Trending Updates</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Stay informed with the latest news and trends from around the world
+                </p>
+            </div>
+            
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8" data-aos="fade-up">
+                <button class="filter-btn active px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="general">All</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="technology">Technology</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="business">Business</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="entertainment">Entertainment</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="health">Health</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="science">Science</button>
+                <button class="filter-btn px-4 py-2 glass rounded-full text-sm hover:border-cyan transition" data-category="sports">Sports</button>
+            </div>
+            
+            <!-- Featured News Carousel -->
+            <div class="mb-12" data-aos="fade-up">
+                <div class="swiper featuredSwiper">
+                    <div class="swiper-wrapper" id="featuredNews"></div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            
+            <!-- News Grid -->
+            <div id="newsFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up"></div>
+            
+            <!-- Load More -->
+            <div class="text-center mt-12">
+                <button class="px-6 py-3 glass rounded-full hover:border-cyan transition" id="loadMoreNews">
+                    Load More Articles
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ANNOUNCEMENTS SECTION -->
+    <section id="announcements" class="px-6 py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">📢 Latest Announcements</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Stay updated with community news and important information
+                </p>
+            </div>
+            
+            <!-- Announcements Feed -->
+            <div id="announcementFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up"></div>
+            
+            <!-- View All Link -->
+            <div class="text-center mt-8">
+                <a href="register.html" class="text-cyan hover:underline inline-flex items-center gap-2">
+                    Join to view all announcements <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- MEETINGS PREVIEW -->
+    <section id="meetings" class="px-6 py-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">📅 Upcoming Meetings & Events</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Join us for our upcoming community gatherings and cultural events
+                </p>
+            </div>
+            
+            <!-- Countdown to Next Event -->
+            <div class="glass p-8 mb-12 text-center" data-aos="fade-up">
+                <h3 class="text-xl font-semibold mb-4">Next Event Starts In</h3>
+                <div class="flex justify-center gap-4" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="days">00</div>
+                        <div class="countdown-label">Days</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="hours">00</div>
+                        <div class="countdown-label">Hours</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="minutes">00</div>
+                        <div class="countdown-label">Minutes</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-value" id="seconds">00</div>
+                        <div class="countdown-label">Seconds</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meetings Grid -->
+            <div id="meetingsFeed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up"></div>
+            
+            <!-- Calendar Preview -->
+            <div class="mt-12 glass p-6" data-aos="fade-up">
+                <h3 class="text-lg font-semibold mb-4">This Month's Calendar</h3>
+                <div id="calendarPreview" class="grid grid-cols-7 gap-2"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="px-6 py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">🖼 Community Gallery</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Explore beautiful moments captured by our community members
+                </p>
+            </div>
+            
+            <!-- Gallery Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8" data-aos="fade-up">
+                <button class="gallery-filter active px-4 py-2 glass rounded-full text-sm" data-category="all">All Photos</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="events">Events</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="meetings">Meetings</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="cultural">Cultural</button>
+                <button class="gallery-filter px-4 py-2 glass rounded-full text-sm" data-category="community">Community</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div id="galleryFeed" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" data-aos="fade-up"></div>
+            
+            <!-- Lightbox Modal -->
+            <div class="modal-overlay" id="lightboxModal" style="display: none;">
+                <div class="modal-content max-w-4xl p-0 overflow-hidden" onclick="event.stopPropagation()">
+                    <img id="lightboxImage" src="" alt="" class="w-full h-auto">
+                    <button class="absolute top-4 right-4 text-white text-2xl" onclick="closeModal('lightboxModal')">×</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA SECTION -->
+    <section class="px-6 py-20">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="glass p-12" data-aos="zoom-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Ready to join the <span class="gradient-text">community</span>?
+                </h2>
+                <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Create an account to access all features, connect with members, and participate in events.
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <a href="register.html" class="btn-primary">
+                        Get Started <i class='bx bx-right-arrow-alt ml-2'></i>
+                    </a>
+                    <a href="#about" class="btn-outline">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ABOUT SECTION -->
+    <section id="about" class="px-6 py-20 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-4xl font-bold mb-4">
+                    <span class="gradient-text">About Eke Abiansi</span>
+                </h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">
+                    Preserving our heritage, building our future
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8" data-aos="fade-up">
+                <div class="glass p-8">
+                    <i class='bx bx-history text-4xl text-cyan mb-4'></i>
+                    <h3 class="text-xl font-semibold mb-4">Our History</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Eke is one of the most prominent communities in Udi Local Government Area of Enugu State. 
+                        Founded in the 12th century, our community has a rich cultural heritage that we continue to preserve and celebrate.
+                    </p>
+                </div>
+                
+                <div class="glass p-8">
+                    <i class='bx bx-group text-4xl text-cyan mb-4'></i>
+                    <h3 class="text-xl font-semibold mb-4">Our Community</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        With five villages - Amofia, Amankwo, Oma, Enugu, and Ogui - we are a united community 
+                        dedicated to progress, cultural preservation, and mutual development.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 mt-8" data-aos="fade-up">
+                <div class="glass-card p-6 text-center">
+                    <i class='bx bx-calendar text-3xl text-cyan mb-3'></i>
+                    <h4 class="font-semibold">Annual Convention</h4>
+                    <p class="text-sm text-gray-400">Join us yearly for our community gathering</p>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <i class='bx bx-heart text-3xl text-cyan mb-3'></i>
+                    <h4 class="font-semibold">Cultural Festivals</h4>
+                    <p class="text-sm text-gray-400">Celebrate our traditions together</p>
+                </div>
+                <div class="glass-card p-6 text-center">
+                    <i class='bx bx-book-open text-3xl text-cyan mb-3'></i>
+                    <h4 class="font-semibold">Educational Programs</h4>
+                    <p class="text-sm text-gray-400">Learn about our heritage and language</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="px-6 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <img src="Logo_3.jpg" 
+                         class="w-12 h-12 rounded-full mb-4">
+                    <h3 class="font-semibold mb-2">Eke Abiansi Development</h3>
+                    <p class="text-sm text-gray-400">Preserving heritage, building community</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-cyan transition">Home</a></li>
+                        <li><a href="#entertainment" class="hover:text-cyan transition">Entertainment</a></li>
+                        <li><a href="#announcements" class="hover:text-cyan transition">Announcements</a></li>
+                        <li><a href="#meetings" class="hover:text-cyan transition">Meetings</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-cyan transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-cyan transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-cyan transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-cyan transition">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Connect With Us</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:border-cyan transition">
+                            <i class='bx bxl-facebook'></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:border-cyan transition">
+                            <i class='bx bxl-twitter'></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:border-cyan transition">
+                            <i class='bx bxl-instagram'></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:border-cyan transition">
+                            <i class='bx bxl-youtube'></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center pt-8 border-t border-slate-800">
+                <p class="text-sm text-gray-400">
+                    © 2026 Eke Abiansi Development Community. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- FIREBASE MODULE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { getDatabase, ref, get, query, limitToLast } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+        
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAi5GJdRUBpqNWtBPMhvNGWiFJBekzgs_Y",
+            authDomain: "eke-abiansi-development.firebaseapp.com",
+            projectId: "eke-abiansi-development",
+            storageBucket: "eke-abiansi-development.firebasestorage.app",
+            messagingSenderId: "393629354965",
+            appId: "1:393629354965:web:dd8fa93cf26b5765604b5c",
+            measurementId: "G-PXL8JB3PLK"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        
+        // API Keys
+        const NEWS_API_KEY = 'ec5a142a2ea543f0890740a1f893795a';
+        
+        // DOM Elements
+        const loader = document.getElementById('loader');
+        
+        // Initialize particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = 15 + Math.random() * 20 + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+        
+        // Hide loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 2000);
+        });
+        
+        // Load stats
+        async function loadStats() {
+            try {
+                // Member count
+                const usersSnapshot = await get(ref(db, 'users'));
+                const memberCount = usersSnapshot.exists() ? Object.keys(usersSnapshot.val()).length : 0;
+                document.getElementById('memberCount').textContent = memberCount;
+                
+                // Event count
+                const meetingsSnapshot = await get(ref(db, 'meetings'));
+                const eventCount = meetingsSnapshot.exists() ? Object.keys(meetingsSnapshot.val()).length : 0;
+                document.getElementById('eventCount').textContent = eventCount;
+                
+                // Photo count
+                const gallerySnapshot = await get(ref(db, 'gallery'));
+                const photoCount = gallerySnapshot.exists() ? Object.keys(gallerySnapshot.val()).length : 0;
+                document.getElementById('photoCount').textContent = photoCount;
+                
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        loadStats();
+        
+        // Load news with NewsAPI
+        async function loadNews(category = 'general') {
+            const newsFeed = document.getElementById('newsFeed');
+            const featuredNews = document.getElementById('featuredNews');
+            
+            // Show loading skeletons
+            newsFeed.innerHTML = Array(6).fill(0).map(() => `
+                <div class="glass-card overflow-hidden">
+                    <div class="skeleton h-48 w-full"></div>
+                    <div class="p-4">
+                        <div class="skeleton h-4 w-3/4 mb-2"></div>
+                        <div class="skeleton h-3 w-full mb-2"></div>
+                        <div class="skeleton h-3 w-2/3"></div>
+                    </div>
+                </div>
+            `).join('');
+            
+            try {
+                const response = await fetch(`https://newsapi.org/v2/top-headlines?language=en&pageSize=12&apiKey=${NEWS_API_KEY}`);
+                const data = await response.json();
+                
+                if (data.articles && data.articles.length > 0) {
+                    // Update featured news
+                    const featured = data.articles.slice(0, 3);
+                    featuredNews.innerHTML = featured.map(article => `
+                        <div class="swiper-slide">
+                            <div class="news-card glass-card overflow-hidden h-96 relative">
+                                <img src="${article.urlToImage || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1000'}" 
+                                     class="w-full h-full object-cover">
+                                <div class="news-overlay">
+                                    <h3 class="font-semibold text-lg mb-2">${article.title}</h3>
+                                    <p class="text-sm text-gray-300 mb-3">${article.description || ''}</p>
+                                    <a href="${article.url}" target="_blank" 
+                                       class="text-cyan text-sm hover:underline">Read More →</a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    // Update news grid
+                    newsFeed.innerHTML = data.articles.map(article => `
+                        <div class="glass-card overflow-hidden card-hover">
+                            <img src="${article.urlToImage || 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=1000'}" 
+                                 class="h-48 w-full object-cover">
+                            <div class="p-4">
+                                <h3 class="font-semibold mb-2 line-clamp-2">${article.title}</h3>
+                                <p class="text-gray-400 text-sm mb-3 line-clamp-3">${article.description || ''}</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-gray-500">${article.source.name}</span>
+                                    <a href="${article.url}" target="_blank" 
+                                       class="text-cyan text-sm hover:underline">Read</a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading news:', error);
+                newsFeed.innerHTML = '<div class="col-span-full text-center text-gray-400">Failed to load news</div>';
+            }
+        }
+        loadNews();
+        
+        // Filter news by category
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                loadNews(btn.dataset.category);
+            });
+        });
+        
+        // Load announcements
+        async function loadAnnouncements() {
+            const announcementsFeed = document.getElementById('announcementFeed');
+            
+            try {
+                const snapshot = await get(query(ref(db, 'announcements'), limitToLast(6)));
+                
+                if (snapshot.exists()) {
+                    const announcements = [];
+                    snapshot.forEach(child => {
+                        announcements.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    announcements.reverse();
+                    
+                    announcementsFeed.innerHTML = announcements.map(announcement => `
+                        <div class="glass p-6 card-hover" data-aos="fade-up">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-full bg-cyan/20 flex items-center justify-center">
+                                    <i class='bx bx-megaphone text-cyan'></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold mb-2">${announcement.title}</h3>
+                                    <p class="text-gray-400 text-sm mb-2">${announcement.message}</p>
+                                    <p class="text-xs text-gray-500">
+                                        ${new Date(announcement.timestamp).toLocaleDateString()}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    announcementsFeed.innerHTML = '<div class="col-span-full text-center text-gray-400">No announcements yet</div>';
+                }
+            } catch (error) {
+                console.error('Error loading announcements:', error);
+            }
+        }
+        loadAnnouncements();
+        
+        // Load meetings
+        async function loadMeetings() {
+            const meetingsFeed = document.getElementById('meetingsFeed');
+            
+            try {
+                const snapshot = await get(query(ref(db, 'meetings'), limitToLast(6)));
+                
+                if (snapshot.exists()) {
+                    const meetings = [];
+                    snapshot.forEach(child => {
+                        meetings.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    meetings.sort((a, b) => a.date - b.date);
+                    
+                    meetingsFeed.innerHTML = meetings.map(meeting => `
+                        <div class="glass-card p-6 card-hover" data-aos="fade-up">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-cyan/20 flex flex-col items-center justify-center">
+                                    <span class="text-xs">${new Date(meeting.date).toLocaleString('default', { month: 'short' })}</span>
+                                    <span class="text-lg font-bold">${new Date(meeting.date).getDate()}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold mb-1">${meeting.title}</h3>
+                                    <p class="text-sm text-gray-400 mb-2">${meeting.venue}</p>
+                                    <div class="flex items-center gap-2 text-xs">
+                                        <span class="text-cyan">${new Date(meeting.date).toLocaleTimeString()}</span>
+                                        <span class="text-gray-600">•</span>
+                                        <span class="text-gray-400">${meeting.attendees || 0} attending</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    // Set countdown for next meeting
+                    if (meetings.length > 0) {
+                        const nextMeeting = meetings[0];
+                        startCountdown(nextMeeting.date);
+                    }
+                    
+                    // Generate calendar preview
+                    generateCalendarPreview(meetings);
+                }
+            } catch (error) {
+                console.error('Error loading meetings:', error);
+            }
+        }
+        loadMeetings();
+        
+        // Countdown timer
+        function startCountdown(targetDate) {
+            const countdown = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+                
+                if (distance < 0) {
+                    clearInterval(countdown);
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+        
+        // Generate calendar preview
+        function generateCalendarPreview(meetings) {
+            const calendar = document.getElementById('calendarPreview');
+            const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+            
+            let html = days.map(day => `
+                <div class="text-center text-xs text-gray-400 py-2">${day}</div>
+            `).join('');
+            
+            const now = new Date();
+            const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+            const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+            
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                html += '<div class="aspect-square p-1"></div>';
+            }
+            
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const hasMeeting = meetings.some(m => new Date(m.date).getDate() === day);
+                html += `
+                    <div class="aspect-square p-1 glass-card hover:border-cyan cursor-pointer relative text-center text-sm">
+                        ${day}
+                        ${hasMeeting ? '<span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-cyan rounded-full"></span>' : ''}
+                    </div>
+                `;
+            }
+            
+            calendar.innerHTML = html;
+        }
+        
+        // Load gallery
+        async function loadGallery() {
+            const galleryFeed = document.getElementById('galleryFeed');
+            
+            try {
+                const snapshot = await get(query(ref(db, 'gallery'), limitToLast(8)));
+                
+                if (snapshot.exists()) {
+                    const images = [];
+                    snapshot.forEach(child => {
+                        images.push({ id: child.key, ...child.val() });
+                    });
+                    
+                    images.reverse();
+                    
+                    galleryFeed.innerHTML = images.map(image => `
+                        <div class="glass-card overflow-hidden cursor-pointer gallery-item relative group" 
+                             onclick="openLightbox('${image.imageUrl}')"
+                             data-category="${image.category || 'community'}">
+                            <img src="${image.imageUrl}" 
+                                 class="w-full h-40 object-cover hover:scale-110 transition duration-500"
+                                 loading="lazy">
+                            ${image.caption ? `
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2">
+                                    <p class="text-xs text-white">${image.caption}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `).join('');
+                } else {
+                    galleryFeed.innerHTML = '<div class="col-span-full text-center text-gray-400">No images yet</div>';
+                }
+            } catch (error) {
+                console.error('Error loading gallery:', error);
+            }
+        }
+        loadGallery();
+        
+        // Lightbox functions
+        window.openLightbox = function(imageUrl) {
+            document.getElementById('lightboxImage').src = imageUrl;
+            document.getElementById('lightboxModal').style.display = 'flex';
+        };
+        
+        window.closeModal = function(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        };
+        
+        // Initialize Swiper
+        new Swiper('.featuredSwiper', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+</html>

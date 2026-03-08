@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Eke Abiansi Development Association</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ffff',
+                        secondary: '#ff00ff',
+                        accent: '#ffff00',
+                        dark: '#020617',
+                        'dark-light': '#0f172a',
+                    },
+                    animation: {
+                        'gradient': 'gradient 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 3s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'slide-in': 'slideIn 0.6s ease-out',
+                        'fade-in': 'fadeIn 1s ease-in',
+                        'scale-up': 'scaleUp 0.5s ease-out',
+                        'shake': 'shake 0.5s ease-in-out',
+                        'typing': 'typing 3.5s steps(40, end)',
+                        'blink-caret': 'blink-caret .75s step-end infinite',
+                    },
+                    keyframes: {
+                        gradient: {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 20px rgba(0, 255, 255, 0.2)',
+                                borderColor: 'rgba(0, 255, 255, 0.3)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 40px rgba(0, 255, 255, 0.6)',
+                                borderColor: 'rgba(0, 255, 255, 0.8)'
+                            }
+                        },
+                        slideIn: {
+                            '0%': { 
+                                transform: 'translateX(-100%)',
+                                opacity: '0'
+                            },
+                            '100%': { 
+                                transform: 'translateX(0)',
+                                opacity: '1'
+                            }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        scaleUp: {
+                            '0%': { 
+                                transform: 'scale(0.9)',
+                                opacity: '0'
+                            },
+                            '100%': { 
+                                transform: 'scale(1)',
+                                opacity: '1'
+                            }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-5px)' },
+                            '20%, 40%, 60%, 80%': { transform: 'translateX(5px)' }
+                        },
+                        typing: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' }
+                        },
+                        'blink-caret': {
+                            'from, to': { borderColor: 'transparent' },
+                            '50%': { borderColor: 'cyan' }
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Box Icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #020617;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 50%);
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        /* Input Styles */
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: cyan;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .input-field:focus + .input-icon {
+            color: cyan;
+        }
+        
+        .input-underline {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: cyan;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .input-field:focus ~ .input-underline {
+            width: 100%;
+        }
+        
+        /* Password Strength Meter */
+        .password-strength {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .strength-bar {
+            height: 4px;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .strength-bar-fill {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .strength-bar-fill.weak {
+            width: 25%;
+            background: #ff4444;
+        }
+        
+        .strength-bar-fill.medium {
+            width: 50%;
+            background: #ffbb33;
+        }
+        
+        .strength-bar-fill.strong {
+            width: 75%;
+            background: #00C851;
+        }
+        
+        .strength-bar-fill.very-strong {
+            width: 100%;
+            background: cyan;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: rgba(0, 255, 255, 0.1);
+            color: cyan;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: cyan;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.2);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 500;
+            padding: 0.8rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-outline:hover {
+            border-color: cyan;
+            background: rgba(0, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+        
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .divider::before {
+            margin-right: 1rem;
+        }
+        
+        .divider::after {
+            margin-left: 1rem;
+        }
+        
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader-container {
+            text-align: center;
+        }
+        
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid transparent;
+            border-top: 3px solid cyan;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        .loader-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .toast {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid cyan;
+            padding: 1rem 1.5rem;
+            border-radius: 0.8rem;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            transform: translateX(400px);
+            animation: slideInToast 0.3s ease forwards;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .toast.error {
+            border-left-color: #ff4444;
+        }
+        
+        .toast.success {
+            border-left-color: #00C851;
+        }
+        
+        @keyframes slideInToast {
+            to {
+                transform: translateX(0);
+            }
+        }
+        
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        /* Floating Labels */
+        .floating-label-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .floating-label {
+            position: absolute;
+            left: 3rem;
+            top: 0.9rem;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            font-size: 0.95rem;
+            background: transparent;
+        }
+        
+        .input-field:focus ~ .floating-label,
+        .input-field:not(:placeholder-shown) ~ .floating-label {
+            top: -0.6rem;
+            left: 1rem;
+            font-size: 0.75rem;
+            padding: 0 0.5rem;
+            background: #020617;
+            color: cyan;
+            border-radius: 0.5rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 640px) {
+            .glass {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            
+            .toast-container {
+                left: 1rem;
+                right: 1rem;
+            }
+            
+            .toast {
+                min-width: auto;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: cyan;
+            border-radius: 4px;
+        }
+        
+        /* Selection */
+        ::selection {
+            background: cyan;
+            color: #020617;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="bg-gradient"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+    
+    <!-- Loader -->
+    <div id="loader">
+        <div class="loader-container">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Eke Abiansi</div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-md" data-aos="fade-up" data-aos-delay="200">
+            <!-- Logo and Title -->
+            <div class="text-center mb-8 animate-float">
+                <img src="Logo_3.jpg" 
+                     alt="Eke Abiansi Logo" 
+                     class="w-20 h-20 mx-auto mb-4 rounded-full border-2 border-cyan/30">
+                <h1 class="text-2xl font-light tracking-wider mb-1">EKE ABIANSI</h1>
+                <p class="text-sm text-gray-400">Development Association</p>
+            </div>
+            
+            <!-- Registration Card -->
+            <div class="glass p-6 md:p-8">
+                <h2 class="text-xl font-medium text-center mb-6">Create Member Account</h2>
+                
+                <form id="registerForm">
+                    <!-- Full Name -->
+                    <div class="floating-label-group">
+                        <i class='bx bx-user input-icon'></i>
+                        <input type="text" id="name" class="input-field" placeholder=" " required>
+                        <label for="name" class="floating-label">Full Name</label>
+                        <div class="input-underline"></div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="floating-label-group">
+                        <i class='bx bx-envelope input-icon'></i>
+                        <input type="email" id="email" class="input-field" placeholder=" " required>
+                        <label for="email" class="floating-label">Email Address</label>
+                        <div class="input-underline"></div>
+                    </div>
+                    
+                    <!-- Phone (Optional) -->
+                    <div class="floating-label-group">
+                        <i class='bx bx-phone input-icon'></i>
+                        <input type="tel" id="phone" class="input-field" placeholder=" ">
+                        <label for="phone" class="floating-label">Phone Number (Optional)</label>
+                        <div class="input-underline"></div>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="floating-label-group">
+                        <i class='bx bx-lock-alt input-icon'></i>
+                        <input type="password" id="password" class="input-field" placeholder=" " required>
+                        <label for="password" class="floating-label">Password</label>
+                        <div class="input-underline"></div>
+                        <i class='bx bx-hide absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer hover:text-cyan transition' id="togglePassword"></i>
+                    </div>
+                    
+                    <!-- Password Strength (subtle) -->
+                    <div class="password-strength mb-4">
+                        <div class="strength-bar"><div class="strength-bar-fill" id="strength1"></div></div>
+                        <div class="strength-bar"><div class="strength-bar-fill" id="strength2"></div></div>
+                        <div class="strength-bar"><div class="strength-bar-fill" id="strength3"></div></div>
+                        <div class="strength-bar"><div class="strength-bar-fill" id="strength4"></div></div>
+                    </div>
+                    
+                    <!-- Confirm Password -->
+                    <div class="floating-label-group">
+                        <i class='bx bx-lock-alt input-icon'></i>
+                        <input type="password" id="confirmPassword" class="input-field" placeholder=" " required>
+                        <label for="confirmPassword" class="floating-label">Confirm Password</label>
+                        <div class="input-underline"></div>
+                    </div>
+                    
+                    <!-- Terms (simple) -->
+                    <div class="flex items-center gap-2 mb-6">
+                        <input type="checkbox" id="terms" class="w-4 h-4 rounded border-gray-600 bg-transparent text-cyan focus:ring-cyan">
+                        <label for="terms" class="text-sm text-gray-300">
+                            I agree to the <a href="#" class="text-cyan hover:underline">terms</a>
+                        </label>
+                    </div>
+                    
+                    <!-- Sign Up Button -->
+                    <button type="submit" class="btn-primary mb-4" id="signUpButton">
+                        Sign Up <i class='bx bx-right-arrow-alt ml-2'></i>
+                    </button>
+                    
+                    <!-- Divider -->
+                    <div class="divider">or continue with</div>
+                    
+                    <!-- Google Sign In -->
+                    <button type="button" id="googleSignIn" class="btn-outline w-full">
+                        <i class='bx bxl-google text-lg'></i>
+                        Google
+                    </button>
+                    
+                    <!-- Login Link -->
+                    <p class="text-center text-sm text-gray-400 mt-6">
+                        Already a member?
+                        <a href="login.html" class="text-cyan hover:underline">Sign in</a>
+                    </p>
+                </form>
+            </div>
+            
+            <!-- Simple Footer -->
+            <p class="text-center text-xs text-gray-500 mt-6">
+                © 2026 Eke Abiansi Development Association
+            </p>
+        </div>
+    </div>
+    
+    <!-- Firebase Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            GoogleAuthProvider, 
+            signInWithPopup,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+        import { 
+            getDatabase, 
+            ref, 
+            set,
+            get
+        } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+        
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAi5GJdRUBpqNWtBPMhvNGWiFJBekzgs_Y",
+            authDomain: "eke-abiansi-development.firebaseapp.com",
+            projectId: "eke-abiansi-development",
+            storageBucket: "eke-abiansi-development.firebasestorage.app",
+            messagingSenderId: "393629354965",
+            appId: "1:393629354965:web:dd8fa93cf26b5765604b5c",
+            measurementId: "G-PXL8JB3PLK"
+        };
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+        const provider = new GoogleAuthProvider();
+        
+        // Super Admin Email
+        const SUPER_ADMIN_EMAIL = 'jesseegwuatu@gmail.com';
+        
+        // DOM Elements
+        const loader = document.getElementById('loader');
+        const toastContainer = document.getElementById('toastContainer');
+        const registerForm = document.getElementById('registerForm');
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const googleSignIn = document.getElementById('googleSignIn');
+        const termsCheckbox = document.getElementById('terms');
+        const signUpButton = document.getElementById('signUpButton');
+        
+        // Initialize particles
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = 15 + Math.random() * 20 + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+        
+        // Hide loader when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+        
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class='bx ${type === 'success' ? 'bx-check-circle' : 'bx-x-circle'}'></i>
+                <span>${message}</span>
+            `;
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutToast 0.3s ease forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Password visibility toggle
+        togglePassword.addEventListener('click', () => {
+            const type = password.type === 'password' ? 'text' : 'password';
+            password.type = type;
+            togglePassword.classList.toggle('bx-hide');
+            togglePassword.classList.toggle('bx-show');
+        });
+        
+        // Password strength checker
+        password.addEventListener('input', checkPasswordStrength);
+        
+        function checkPasswordStrength() {
+            const value = password.value;
+            const strengthBars = [
+                document.getElementById('strength1'),
+                document.getElementById('strength2'),
+                document.getElementById('strength3'),
+                document.getElementById('strength4')
+            ];
+            
+            // Reset
+            strengthBars.forEach(bar => {
+                bar.className = 'strength-bar-fill';
+            });
+            
+            if (!value) return;
+            
+            let strength = 0;
+            
+            // Length check
+            if (value.length >= 8) strength++;
+            
+            // Uppercase check
+            if (/[A-Z]/.test(value)) strength++;
+            
+            // Number check
+            if (/[0-9]/.test(value)) strength++;
+            
+            // Special character check
+            if (/[^A-Za-z0-9]/.test(value)) strength++;
+            
+            // Update bars
+            for (let i = 0; i < strength; i++) {
+                if (strength === 1) {
+                    strengthBars[i].classList.add('weak');
+                } else if (strength === 2) {
+                    strengthBars[i].classList.add('medium');
+                } else if (strength === 3) {
+                    strengthBars[i].classList.add('strong');
+                } else if (strength === 4) {
+                    strengthBars[i].classList.add('very-strong');
+                }
+            }
+        }
+        
+        // Form submission
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            
+            // Validation
+            if (!name || !email || !password || !confirm) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            if (!termsCheckbox.checked) {
+                showToast('Please accept the terms', 'error');
+                return;
+            }
+            
+            if (password !== confirm) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showToast('Password must be at least 8 characters', 'error');
+                return;
+            }
+            
+            try {
+                // Show loader
+                loader.style.display = 'flex';
+                loader.style.opacity = '1';
+                
+                // Create user
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Update profile
+                await updateProfile(user, {
+                    displayName: name
+                });
+                
+                // Determine role based on email
+                let role = 'member';
+                let roleMessage = '';
+                
+                if (email === SUPER_ADMIN_EMAIL) {
+                    role = 'super-admin';
+                    roleMessage = ' You have been registered as a Super Admin!';
+                }
+                
+                // Check if this is the first user (to potentially make them admin)
+                const usersSnapshot = await get(ref(db, 'users'));
+                const userCount = usersSnapshot.exists() ? Object.keys(usersSnapshot.val()).length : 0;
+                
+                // If this is the first user, make them super admin (optional, you can remove this logic if not needed)
+                if (userCount === 0 && email !== SUPER_ADMIN_EMAIL) {
+                    role = 'super-admin';
+                    roleMessage = ' You are the first user and have been registered as a Super Admin!';
+                }
+                
+                // Save to database
+                await set(ref(db, 'users/' + user.uid), {
+                    name: name,
+                    email: email,
+                    phone: phone || '',
+                    role: role,
+                    joinDate: Date.now(),
+                    lastLogin: Date.now(),
+                    online: false,
+                    provider: 'email',
+                    settings: {
+                        showEmail: false,
+                        showPhone: false,
+                        showLastSeen: true,
+                        readReceipts: true,
+                        showInDirectory: true
+                    },
+                    blockedUsers: []
+                });
+                
+                showToast('Account created successfully!' + roleMessage, 'success');
+                
+                // Redirect based on role
+                setTimeout(() => {
+                    if (role === 'super-admin' || role === 'admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'login.html';
+                    }
+                }, 1500);
+                
+            } catch (error) {
+                loader.style.display = 'none';
+                showToast(error.message, 'error');
+                console.error('Registration error:', error);
+            }
+        });
+        
+        // Google Sign In
+        googleSignIn.addEventListener('click', async () => {
+            try {
+                loader.style.display = 'flex';
+                loader.style.opacity = '1';
+                
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                const email = user.email.toLowerCase();
+                
+                // Determine role based on email
+                let role = 'member';
+                let roleMessage = '';
+                
+                if (email === SUPER_ADMIN_EMAIL) {
+                    role = 'super-admin';
+                    roleMessage = ' You have been registered as a Super Admin!';
+                }
+                
+                // Check if this is the first user
+                const usersSnapshot = await get(ref(db, 'users'));
+                const userCount = usersSnapshot.exists() ? Object.keys(usersSnapshot.val()).length : 0;
+                
+                if (userCount === 0 && email !== SUPER_ADMIN_EMAIL) {
+                    role = 'super-admin';
+                    roleMessage = ' You are the first user and have been registered as a Super Admin!';
+                }
+                
+                // Check if user already exists
+                const existingUserSnapshot = await get(ref(db, 'users/' + user.uid));
+                
+                if (existingUserSnapshot.exists()) {
+                    // User exists, check their role and redirect accordingly
+                    const existingData = existingUserSnapshot.val();
+                    const userRole = existingData.role;
+                    
+                    showToast('Welcome back to Eke Abiansi!', 'success');
+                    
+                    setTimeout(() => {
+                        if (userRole === 'super-admin' || userRole === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'memberdashboard.html';
+                        }
+                    }, 1500);
+                    
+                } else {
+                    // New user, create record
+                    await set(ref(db, 'users/' + user.uid), {
+                        name: user.displayName,
+                        email: email,
+                        phone: '',
+                        role: role,
+                        profilePic: user.photoURL,
+                        joinDate: Date.now(),
+                        lastLogin: Date.now(),
+                        online: true,
+                        provider: 'google',
+                        settings: {
+                            showEmail: false,
+                            showPhone: false,
+                            showLastSeen: true,
+                            readReceipts: true,
+                            showInDirectory: true
+                        },
+                        blockedUsers: []
+                    });
+                    
+                    showToast('Welcome to Eke Abiansi!' + roleMessage, 'success');
+                    
+                    // Redirect based on role
+                    setTimeout(() => {
+                        if (role === 'super-admin' || role === 'admin') {
+                            window.location.href = 'admin.html';
+                        } else {
+                            window.location.href = 'memberdashboard.html';
+                        }
+                    }, 1500);
+                }
+                
+            } catch (error) {
+                loader.style.display = 'none';
+                showToast(error.message, 'error');
+                console.error('Google sign-in error:', error);
+            }
+        });
+        
+        // Password match check
+        confirmPassword.addEventListener('input', () => {
+            if (confirmPassword.value && password.value !== confirmPassword.value) {
+                confirmPassword.style.borderColor = '#ff4444';
+            } else {
+                confirmPassword.style.borderColor = '';
+            }
+        });
+    </script>
+    
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>
